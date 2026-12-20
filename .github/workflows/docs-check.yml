@@ -1,0 +1,24 @@
+name: docs-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check English / Japanese pairs
+        run: ./scripts/check-translations.sh
+      - name: Check relative links
+        run: node scripts/check-links.mjs
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli2 "**/*.md"

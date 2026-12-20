@@ -1,0 +1,13 @@
+{
+  // Markdown lint configuration. See https://github.com/DavidAnson/markdownlint
+  "config": {
+    "default": true,
+    "MD013": false,        // line length: tables and Japanese text are long
+    "MD024": { "siblings_only": true },
+    "MD033": { "allowed_elements": ["br"] },
+    "MD036": false,        // emphasis used as labels in templates
+    "MD041": true,
+    "MD060": false         // table column style: allow compact tables
+  },
+  "ignores": ["node_modules/**", "slides/**", ".github/**"]
+}
