@@ -6,7 +6,7 @@ import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const skipDirs = new Set([".git", "node_modules"]);
+const skipDirs = new Set([".git", "node_modules", "build"]);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {

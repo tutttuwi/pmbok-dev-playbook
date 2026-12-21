@@ -25,6 +25,8 @@ Thank you for improving this playbook. This guide defines the conventions every 
 │       ├── templates/     # Document templates (deliverables of the phase)
 │       └── checklists/    # Review checklists for the phase deliverables
 ├── management/            # Cross-phase project management templates and checklists
+├── agile/                 # Agile / hybrid edition: Scrum mapping, DoR/DoD, sprint templates
+├── examples/              # Filled-in example documents for fictional projects
 ├── slides/                # Marp slide decks
 └── scripts/               # Repository maintenance scripts (e.g. translation pair check)
 ```
@@ -119,4 +121,5 @@ Checklists use one table per category with these columns:
 
 1. Run `./scripts/check-translations.sh` and make sure every English file has a Japanese pair.
 2. Run `npx markdownlint-cli2 "**/*.md"` and fix the reported issues.
-3. Describe what changed and why, and link related issues.
+3. If you added a page, run `python3 scripts/build_site.py --strict` (after `pip install -r requirements-docs.txt`). New files appear in the site navigation automatically.
+4. Describe what changed and why, and link related issues.

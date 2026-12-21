@@ -71,7 +71,7 @@ flowchart LR
 | 12 Release | Release planning, continuous delivery, feature flags |
 | 13 Operations | You-build-it-you-run-it, SLOs, postmortems feeding the backlog |
 
-Keep the review checklists: use them as the basis for the Definition of Ready and the Definition of Done.
+Keep the review checklists: use them as the basis for the Definition of Ready and the Definition of Done. The [agile edition](../agile/README.md) provides Scrum-specific templates and a sprint review checklist.
 
 ## 5. Deliverable Tailoring by Project Size
 

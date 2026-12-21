@@ -8,18 +8,31 @@ PMBOK® ガイドに沿ってソフトウェア開発プロジェクトを進め
 - **ドキュメント雛形** — 各成果物をそのままコピーして使える Markdown テンプレート
 - **レビュー観点リスト** — ID・優先度付きの具体的なレビュー観点と、レビュー記録欄
 
+**Web サイトとして読む: <https://tutttuwi.github.io/pmbok-dev-playbook/ja/>**（日本語 / English）
+
 すべて Markdown、[Mermaid](https://mermaid.js.org/)、[Marp](https://marp.app/) で記述しています。Excel・Word・PowerPoint などのバイナリファイルは使わないため、差分確認やプルリクエストでのレビューができ、ソースコードと同じようにバージョン管理できます。
 
 ## ライフサイクル全体像
 
 ```mermaid
-flowchart LR
-    P01["01 企画・構想"] --> P02["02 要求分析・要件定義"] --> P03["03 基本設計"] --> P04["04 詳細設計"] --> P05["05 実装・開発"]
-    P05 --> P06["06 単体テスト"] --> P07["07 内部結合テスト"] --> P08["08 外部結合テスト"]
-    P08 --> P09["09 性能テスト"] --> P10["10 脆弱性テスト"] --> P11["11 システム統合テスト"] --> P12["12 リリース"] --> P13["13 運用"]
-    PM["プロジェクトマネジメント<br/>(全工程)"] -.-> P01
-    PM -.-> P07
-    PM -.-> P13
+flowchart TB
+    subgraph DEFINE["定義"]
+        direction LR
+        P01["01 企画・構想"] --> P02["02 要求分析・要件定義"] --> P03["03 基本設計"] --> P04["04 詳細設計"]
+    end
+    subgraph BUILD["製造・検証"]
+        direction LR
+        P05["05 実装・開発"] --> P06["06 単体テスト"] --> P07["07 内部結合テスト"] --> P08["08 外部結合テスト"]
+        P08 --> P09["09 性能テスト"] --> P10["10 脆弱性テスト"] --> P11["11 システム統合テスト"]
+    end
+    subgraph RUN["移行・運用"]
+        direction LR
+        P12["12 リリース"] --> P13["13 運用"]
+    end
+    DEFINE --> BUILD --> RUN
+    PM["プロジェクトマネジメント (全工程)"] -.- DEFINE
+    PM -.- BUILD
+    PM -.- RUN
 ```
 
 V字モデル、フェーズゲート、成果物マトリクスは [ライフサイクル概要](docs/lifecycle.ja.md) を参照してください。
@@ -45,6 +58,14 @@ V字モデル、フェーズゲート、成果物マトリクスは [ライフ�
 ## 工程横断のプロジェクトマネジメント
 
 全工程を通じて使う [プロジェクトマネジメント](management/README.ja.md) の雛形です。プロジェクトマネジメント計画書、WBS、スケジュール、ステークホルダー登録簿、コミュニケーション計画書、RACI、リスク登録簿、課題管理表、変更要求書、進捗報告書、議事録、品質マネジメント計画書、不具合管理ガイドライン、フェーズゲートレビュー記録、教訓（振り返り）、プロジェクト完了報告書を含みます。ゲート判定と健全性確認には [フェーズゲートチェックリスト](management/checklists/phase-gate-checklist.ja.md) と [プロジェクト健全性チェックリスト](management/checklists/project-health-checklist.ja.md) を使います。
+
+## アジャイル・ハイブリッドのプロジェクト
+
+[アジャイル版](agile/README.ja.md) では、13 工程をスクラムのイベントと作成物に対応付けています。[準備完了の定義（DoR）](agile/templates/definition-of-ready.ja.md)、[完成の定義（DoD）](agile/templates/definition-of-done.ja.md)（ストーリー・スプリント・リリースの 3 段階）、ユーザーストーリー、スプリント計画、スプリントレビュー、レトロスペクティブ、リリースバーンアップの雛形と、[スプリントレビュー観点リスト](agile/checklists/sprint-review-checklist.ja.md) を用意しています。
+
+## 記入例
+
+[AOMS の記入例](examples/aoms/README.ja.md) では、ERP と連携する B2B 受発注システムという架空のプロジェクトについて、プロジェクト憲章から本番稼働後の障害ポストモーテムまで 19 文書を記入しています。[記入例の一覧](examples/README.ja.md) も参照してください。
 
 ## 参照ドキュメント
 
@@ -82,6 +103,15 @@ npx @marp-team/marp-cli slides/project-kickoff.slides.ja.md --html -o kickoff.ht
 - 構成は **PMBOK® ガイド 第8版**（6つの原則、7つのパフォーマンス領域、5つのフォーカスエリア）に沿っており、多くの組織で現在も使われている **第6版** の知識エリアとも対応付けています。詳細は [PMBOK 対応表](docs/pmbok-mapping.ja.md) を参照してください。
 - 工程名は、日本のシステム開発で一般的なウォーターフォール／V字モデルの呼称に合わせています（IPA 共通フレームも参照）。アジャイルやハイブリッドへの適用は [テーラリングガイド](docs/tailoring.ja.md) で扱います。
 - 本リポジトリはすべて独自に作成した解説であり、PMBOK® ガイドの本文は転載していません。PMI、PMBOK、PMP は Project Management Institute, Inc. の登録商標です。本プロジェクトは PMI とは関係がなく、PMI の承認も受けていません。
+
+## Web サイトのビルド
+
+サイトは [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) でビルドし、`main` への push のたびに GitHub Pages へ公開します。
+
+```bash
+pip install -r requirements-docs.txt
+python3 scripts/build_site.py --serve
+```
 
 ## コントリビュート
 

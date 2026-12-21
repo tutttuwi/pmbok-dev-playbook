@@ -8,18 +8,31 @@ A text-only, bilingual playbook for running software development projects in lin
 - **Document templates** — ready-to-copy Markdown templates for each deliverable
 - **Review checklists** — concrete review perspectives with IDs, priorities, and a review record
 
+**Read it as a website: <https://tutttuwi.github.io/pmbok-dev-playbook/>** (English / 日本語)
+
 Everything is written in Markdown, [Mermaid](https://mermaid.js.org/), and [Marp](https://marp.app/). There are no Excel, Word, or PowerPoint files, so every document can be diffed, reviewed in pull requests, and versioned with the code.
 
 ## Lifecycle at a Glance
 
 ```mermaid
-flowchart LR
-    P01["01 Concept"] --> P02["02 Requirements"] --> P03["03 Basic Design"] --> P04["04 Detailed Design"] --> P05["05 Implementation"]
-    P05 --> P06["06 Unit Test"] --> P07["07 Integration Test"] --> P08["08 External Integration Test"]
-    P08 --> P09["09 Performance Test"] --> P10["10 Security Test"] --> P11["11 System Integration Test"] --> P12["12 Release"] --> P13["13 Operations"]
-    PM["Project Management<br/>(all phases)"] -.-> P01
-    PM -.-> P07
-    PM -.-> P13
+flowchart TB
+    subgraph DEFINE["Define"]
+        direction LR
+        P01["01 Concept"] --> P02["02 Requirements"] --> P03["03 Basic Design"] --> P04["04 Detailed Design"]
+    end
+    subgraph BUILD["Build and Verify"]
+        direction LR
+        P05["05 Implementation"] --> P06["06 Unit Test"] --> P07["07 Integration Test"] --> P08["08 External Integration Test"]
+        P08 --> P09["09 Performance Test"] --> P10["10 Security Test"] --> P11["11 System Integration Test"]
+    end
+    subgraph RUN["Transition and Run"]
+        direction LR
+        P12["12 Release"] --> P13["13 Operations"]
+    end
+    DEFINE --> BUILD --> RUN
+    PM["Project Management (all phases)"] -.- DEFINE
+    PM -.- BUILD
+    PM -.- RUN
 ```
 
 See [Lifecycle Overview](docs/lifecycle.md) for the V-model, phase gates, and the deliverables matrix.
@@ -45,6 +58,14 @@ See [Lifecycle Overview](docs/lifecycle.md) for the V-model, phase gates, and th
 ## Cross-Phase Project Management
 
 [Project management](management/README.md) templates that run across all phases: project management plan, WBS, schedule, stakeholder register, communication plan, RACI, risk register, issue log, change request, status report, meeting minutes, quality management plan, defect management guideline, phase gate review record, lessons learned, and project closure report. Gate and health checks are in [phase gate checklist](management/checklists/phase-gate-checklist.md) and [project health checklist](management/checklists/project-health-checklist.md).
+
+## Agile and Hybrid Projects
+
+The [agile edition](agile/README.md) maps the 13 phases to Scrum events and artifacts and adds templates for the [Definition of Ready](agile/templates/definition-of-ready.md), the [Definition of Done](agile/templates/definition-of-done.md) (story, sprint, and release levels), user stories, sprint planning, sprint review, retrospectives, and release burnup, plus a [sprint review checklist](agile/checklists/sprint-review-checklist.md).
+
+## Filled-in Examples
+
+The [AOMS example](examples/aoms/README.md) shows 19 documents filled in for one fictional project — a B2B order management system integrated with an ERP — from the project charter to the first production incident postmortem. See [examples](examples/README.md).
 
 ## Reference Documents
 
@@ -82,6 +103,15 @@ npx @marp-team/marp-cli slides/project-kickoff.slides.md --html -o kickoff.html
 - The structure follows the **PMBOK® Guide – Eighth Edition** (six principles, seven performance domains, five focus areas) and cross-references the **Sixth Edition** knowledge areas that many organizations still use. See [PMBOK mapping](docs/pmbok-mapping.md).
 - Phase names follow the waterfall / V-model terminology common in Japanese system integration projects (see also IPA 共通フレーム). Agile and hybrid adaptations are covered in the [tailoring guide](docs/tailoring.md).
 - This repository contains original explanatory content only and does not reproduce text from the PMBOK® Guide. PMI, PMBOK, and PMP are registered marks of the Project Management Institute, Inc. This project is not affiliated with or endorsed by PMI.
+
+## Building the Website
+
+The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and published to GitHub Pages on every push to `main`.
+
+```bash
+pip install -r requirements-docs.txt
+python3 scripts/build_site.py --serve
+```
 
 ## Contributing
 
