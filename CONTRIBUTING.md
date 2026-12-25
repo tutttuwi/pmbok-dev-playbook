@@ -28,7 +28,8 @@ Thank you for improving this playbook. This guide defines the conventions every 
 ├── agile/                 # Agile / hybrid edition: Scrum mapping, DoR/DoD, sprint templates
 ├── examples/              # Filled-in example documents for fictional projects
 ├── slides/                # Marp slide decks
-└── scripts/               # Repository maintenance scripts (e.g. translation pair check)
+├── scripts/               # Repository maintenance scripts (e.g. translation pair check)
+└── tests/                 # Tests for the scripts
 ```
 
 ## 3. File Naming
@@ -104,7 +105,7 @@ Checklists use one table per category with these columns:
 | REQ-01 | Every requirement has a unique ID and an owner. | Must | | |
 ```
 
-- IDs use the phase prefix (`CON`, `REQ`, `BD`, `DD`, `IMP`, `UT`, `IT`, `EIT`, `PT`, `SEC`, `SIT`, `REL`, `OPS`, `PM`) and are never reused.
+- IDs use the phase prefix (`CON`, `REQ`, `BD`, `DD`, `IMP`, `UT`, `IT`, `EIT`, `PT`, `SEC`, `SIT`, `REL`, `OPS`, `PM`, or `AGL` for agile) and are never reused.
 - Priority is `Must` or `Should`. Result is `OK`, `NG`, or `N/A`.
 - Japanese files keep the same IDs and priorities (`Must` / `Should` stay in English).
 - Each checklist ends with a "Review Record" section (date, reviewers, scope, defect count by severity, decision).
@@ -119,7 +120,7 @@ Checklists use one table per category with these columns:
 
 ## 8. Pull Requests
 
-1. Run `./scripts/check-translations.sh` and make sure every English file has a Japanese pair.
+1. Run `./scripts/check-translations.sh` and make sure every English file has a Japanese pair. If you changed a checklist, also run `node scripts/check-checklists.mjs`, which checks IDs and priorities. If you changed that script, run its tests with `node --test tests/*.test.mjs`.
 2. Run `npx markdownlint-cli2 "**/*.md"` and fix the reported issues.
 3. If you added a page, run `python3 scripts/build_site.py --strict` (after `pip install -r requirements-docs.txt`). New files appear in the site navigation automatically.
 4. Describe what changed and why, and link related issues.

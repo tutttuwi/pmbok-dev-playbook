@@ -7,6 +7,7 @@
 - [ ] English and Japanese files are both updated / 英語版と日本語版の両方を更新した
 - [ ] `./scripts/check-translations.sh` passes / 日英ペアチェックが通る
 - [ ] `node scripts/check-links.mjs` passes / リンクチェックが通る
+- [ ] `node scripts/check-checklists.mjs` passes / 観点リストのチェックが通る
 - [ ] `npx markdownlint-cli2 "**/*.md"` passes / Markdown lint が通る
 - [ ] No binary office files (xlsx, docx, pptx) are added / バイナリのオフィスファイルを追加していない
 - [ ] No text copied from the PMBOK® Guide or other copyrighted standards / PMBOK® ガイド等の本文を転載していない

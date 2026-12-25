@@ -28,7 +28,8 @@
 ├── agile/                 # アジャイル・ハイブリッド版: スクラムとの対応、DoR/DoD、スプリント雛形
 ├── examples/              # 架空のプロジェクトの記入例
 ├── slides/                # Marp スライド
-└── scripts/               # リポジトリ保守用スクリプト（日英ペアの確認など）
+├── scripts/               # リポジトリ保守用スクリプト（日英ペアの確認など）
+└── tests/                 # スクリプトのテスト
 ```
 
 ## 3. ファイル命名
@@ -104,7 +105,7 @@
 | REQ-01 | すべての要件に一意の ID と責任者が設定されている。 | Must | | |
 ```
 
-- ID は工程の接頭辞（`CON`、`REQ`、`BD`、`DD`、`IMP`、`UT`、`IT`、`EIT`、`PT`、`SEC`、`SIT`、`REL`、`OPS`、`PM`）を付け、再利用しない。
+- ID は工程の接頭辞（`CON`、`REQ`、`BD`、`DD`、`IMP`、`UT`、`IT`、`EIT`、`PT`、`SEC`、`SIT`、`REL`、`OPS`、`PM`、アジャイルは `AGL`）を付け、再利用しない。
 - 優先度は `Must` または `Should`、結果は `OK`、`NG`、`N/A` のいずれかとする。
 - 日本語版も同じ ID・優先度を使う（`Must` / `Should` は英語のまま）。
 - 観点リストの末尾には「レビュー記録」（実施日、レビュー者、対象範囲、重大度別の指摘件数、判定）を置く。
@@ -119,7 +120,7 @@
 
 ## 8. プルリクエスト
 
-1. `./scripts/check-translations.sh` を実行し、すべての英語ファイルに日本語版があることを確認する。
+1. `./scripts/check-translations.sh` を実行し、すべての英語ファイルに日本語版があることを確認する。観点リストを変更した場合は、ID と優先度を検査する `node scripts/check-checklists.mjs` も実行する。このスクリプトを変更した場合は、`node --test tests/*.test.mjs` でテストする。
 2. `npx markdownlint-cli2 "**/*.md"` を実行し、指摘を修正する。
 3. ページを追加した場合は `pip install -r requirements-docs.txt` の後に `python3 scripts/build_site.py --strict` を実行する。新しいファイルはサイトのナビゲーションに自動で追加される。
 4. 変更内容と理由を記載し、関連する Issue をリンクする。

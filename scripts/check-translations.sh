@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Verifies that every English Markdown file has a Japanese pair (*.ja.md) and vice versa,
-# and that each pair has the same number of H2 headings and Mermaid diagrams.
+# and that each pair has the same number of H2 / H3 headings, table rows, and Mermaid diagrams.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -16,7 +16,7 @@ while IFS= read -r -d '' en; do
     errors=$((errors + 1))
     continue
   fi
-  for pattern in '^## ' '^```mermaid'; do
+  for pattern in '^## ' '^### ' '^\|' '^```mermaid'; do
     en_n=$(count "$pattern" "$en")
     ja_n=$(count "$pattern" "$ja")
     if [[ "$en_n" != "$ja_n" ]]; then
