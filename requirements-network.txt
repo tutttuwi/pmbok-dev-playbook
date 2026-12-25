@@ -1,0 +1,10 @@
+# Dependencies for scripts/render_network_diagrams.py (Cisco Network Sketcher engine) and its tests
+networkx==3.7
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+pyarrow==27.0.0
+python-pptx==1.0.2
+PyYAML==6.0.5
+svg.path==7.1
+pytest==9.2.0
