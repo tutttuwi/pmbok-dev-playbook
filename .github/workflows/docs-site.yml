@@ -30,7 +30,7 @@ jobs:
         run: pip install -r requirements-docs.txt
       - name: Build site (MkDocs + Marp)
         run: python scripts/build_site.py --strict
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
           path: build/site
@@ -47,4 +47,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
