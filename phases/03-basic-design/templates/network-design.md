@@ -32,7 +32,7 @@
 |---|---|---|
 | Sites and users | 1 data center, 1 branch, 50 users | Requirements definition |
 | Peak traffic | 20 Mbps inbound | NFR-PE-01 |
-| Availability | No outage on a single link failure | NFR-RE-03 |
+| Availability | A single line or device failure may stop the system; recovery within 4 hours | NFR-RE-04 |
 | Encryption | TLS 1.2+ on every external path | NFR-SE-02 |
 
 ## 2. Network Diagrams
@@ -64,13 +64,19 @@ Devices, ports, and cables. For a cloud network, show logical connectivity and s
 | 10.0.10.0/24 | 10 | Web servers | L3SW-1 | 200 addresses |
 | 10.0.20.0/24 | 20 | Application servers | L3SW-1 | 200 addresses |
 | 10.0.30.0/24 | 30 | Database servers | L3SW-1 | 200 addresses |
+| 10.0.0.0/30 | - | Link between FW-1 and L3SW-1 | - | - |
+| 203.0.113.0/29 | - | Data center Internet line | Internet | 3 addresses |
+| 198.51.100.0/30 | - | Branch Internet line | Internet | - |
+| 192.168.10.0/24 | - | Branch LAN | Branch-RT | 200 addresses |
+
+Address translation: Branch-RT translates branch PCs to 198.51.100.2, and FW-1 translates 203.0.113.3 to Web-1 (10.0.10.11).
 
 ### 3.2 Devices and Nodes
 
 | Name | Role | Redundancy | Owner |
 |---|---|---|---|
-| FW-1 | Firewall, Internet boundary | None: accepted for the sample, see 5 | {{TEAM}} |
-| L3SW-1 | Routing between VLANs | None: accepted for the sample, see 5 | {{TEAM}} |
+| FW-1 | Firewall, Internet boundary, address translation | None (accepted in section 5) | {{TEAM}} |
+| L3SW-1, L2SW-1, L2SW-2 | Routing between VLANs and server access | None (accepted in section 5) | {{TEAM}} |
 
 ### 3.3 Name Resolution, Time, and Certificates
 
@@ -86,7 +92,7 @@ Devices, ports, and cables. For a cloud network, show logical connectivity and s
 
 | ID | Source | Destination | Protocol / port | Purpose | Interface |
 |---|---|---|---|---|---|
-| NF-01 | Branch-PC | Web-1 | TCP 443 (HTTPS) | User access | - |
+| NF-01 | Branch-PC (as 198.51.100.2) | Web-1 (through 203.0.113.3) | TCP 443 (HTTPS) | User access | - |
 | NF-02 | Web-1 | App-1 | TCP 8443 (HTTPS) | API call | - |
 | NF-03 | App-1 | DB-1 | TCP 5432 (TLS) | Database access | - |
 
@@ -96,8 +102,9 @@ Devices, ports, and cables. For a cloud network, show logical connectivity and s
 
 | Failure point | Effect | Countermeasure | Target / NFR |
 |---|---|---|---|
-| Internet line | Branch cannot use the system | {{SECOND_LINE_OR_ACCEPTED}} | NFR-RE-03 |
-| FW-1 | All external access stops | {{HA_PAIR_OR_ACCEPTED}} | NFR-RE-03 |
+| Internet line | Branch cannot use the system | Accepted: branch switches to a mobile line. Approved by {{APPROVER}} | NFR-RE-04 |
+| FW-1 | All external access stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
+| L3SW-1, L2SW-1, L2SW-2 | The system stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 
 | Link | Peak demand | Bandwidth | Headroom |
 |---|---|---|---|

@@ -60,11 +60,16 @@ Omitted. The cloud platform hides layer 2, and AOMS adds no VLAN at headquarters
 
 | Subnet | Zone | Use |
 |---|---|---|
+| 203.0.113.8/29 | All | Public side of the edge (203.0.113.10) |
+| 203.0.113.16/29 | All | Public side of NAT-GW (fixed address 203.0.113.18) |
 | 10.20.0.0/24 | All | Edge (WAF and load balancer) |
 | 10.20.1.0/24 | All | NAT gateway for outbound calls |
 | 10.20.2.0/24 | All | Private gateway to headquarters |
 | 10.20.10.0/24, 10.20.11.0/24 | a, c | Order API, workers, and batch containers |
 | 10.20.20.0/24, 10.20.21.0/24 | a, c | Order database (primary in a, standby in c), cache, message queue |
+| 172.16.0.0/30 | All | Private WAN, cloud side |
+| 172.16.0.4/30 | Headquarters | Private WAN, headquarters side |
+| 172.20.0.0/30 | Headquarters | Link between HQ-FW and HQ-L3SW (existing) |
 | 172.20.10.0/24 | Headquarters | ERP (existing) |
 | 172.20.20.0/24 | Headquarters | Sales-admin staff PCs (existing) |
 
@@ -77,7 +82,7 @@ Omitted. The cloud platform hides layer 2, and AOMS adds no VLAN at headquarters
 | Private-GW | Cloud end of the private WAN | Managed, multi-zone | AOMS operations |
 | App-a, App-c | Containers in two zones | Active / active | AOMS operations |
 | Data-a, Data-c | Data stores in two zones | Primary / standby | AOMS operations |
-| HQ-FW, HQ-L3SW | Headquarters firewall and core switch | Existing | IT Division |
+| HQ-FW, HQ-L3SW | Headquarters firewall and core switch (existing) | Active / standby pairs, each drawn as one node | IT Division |
 
 ## 4. Communication Flows
 
@@ -94,15 +99,18 @@ Flows not listed here are denied.
 | NF-07 | App-a, App-c | ERP (through Private-WAN) | TCP 22 (SFTP) | Batch BAT-001 fetches the customer master file | IF-004 |
 | NF-08 | App-a, App-c | Mail-API (through NAT-GW) | TCP 443 (HTTPS) | Notifications | IF-005 |
 | NF-09 | App-a, App-c | Company-SSO (through NAT-GW) | TCP 443 (HTTPS) | OIDC token and key retrieval | - |
+| NF-10 | Staff-PC | Company-SSO (through the Internet) | TCP 443 (HTTPS) | Sales-admin staff sign-in (OIDC, MFA) | - |
 
-The carrier accepts calls only from registered addresses. NAT-GW therefore uses one fixed address, which is registered with the carrier before external integration testing and again for production.
+The carrier accepts calls only from registered addresses. NAT-GW therefore uses one fixed address (203.0.113.18), which is registered with the carrier before external integration testing and again for production.
 
 ## 5. Availability and Capacity
 
 | Failure point | Effect | Countermeasure | Target / NFR |
 |---|---|---|---|
 | One cloud zone | Half of the containers and one data node are lost | Load balancer stops sending traffic to the zone; standby is promoted | NFR-RE-03 |
-| Private-WAN | Orders do not reach the ERP; stock inquiry fails | Accepted single line: orders wait in the queue ([ADR-001](03-adr-001-async-erp-integration.md)) and are delivered after recovery | NFR-RE-03 |
+| Private-WAN | Orders do not reach the ERP; stock inquiry fails | Accepted single line: orders wait in the queue ([ADR-001](03-adr-001-async-erp-integration.md)) and are delivered after recovery. Approved by Ito at G2 | NFR-RE-03 |
+| HQ-FW or HQ-L3SW | One unit of the pair is lost; no effect on AOMS after failover | Existing active / standby pair. If both units fail, the effect is the same as for Private-WAN | NFR-RE-03 |
+| Company-SSO | Staff cannot sign in; exception orders wait. Customer orders are not affected | Accepted: the service is run by the IT Division for the whole company, and staff handle urgent orders by phone. Approved by Ito at G2 | NFR-RE-03 |
 | Carrier-API or its path | Shipments are not requested | Retry from the queue | NFR-RE-03 |
 
 | Link | Peak demand | Bandwidth | Headroom |
