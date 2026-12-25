@@ -1,5 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, symlinkSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { checkChecklists, knownPrefixes, parseItems } from "../scripts/check-checklists.mjs";
 
 const prefixes = new Set(["BD", "PM"]);
@@ -26,6 +31,27 @@ test("ignores tables that are not checklists and tables inside code fences", () 
 
 test("keeps escaped pipes inside a cell", () => {
   assert.equal(parseItems(en("| BD-01 | A \\| B. | Must | | |"))[0].priority, "Must");
+});
+
+test("reads an indented row, which GitHub renders as part of the table", () => {
+  assert.deepEqual(
+    parseItems(en("| BD-01 | A. | Must | | |", " | BD-02 | B. | High | | |", "| BD-03 | C. | Must | | |")),
+    [
+      { id: "BD-01", priority: "Must", line: 3 },
+      { id: "BD-02", priority: "High", line: 4 },
+      { id: "BD-03", priority: "Must", line: 5 },
+    ],
+  );
+});
+
+test("runs the check when the script is started through a symbolic link", () => {
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const link = join(mkdtempSync(join(tmpdir(), "checklists-")), "repo");
+  symlinkSync(root, link);
+
+  const result = spawnSync(process.execPath, [join(link, "scripts", "check-checklists.mjs")], { encoding: "utf8" });
+
+  assert.match(result.stdout, /Checklist check passed/);
 });
 
 test("reads the known prefixes from the ID rule in the contributing guide", () => {
@@ -103,6 +129,17 @@ const failures = [
     name: "a malformed ID",
     files: [pair("a", en("| BD-1x | A. | Must | | |"), ja("| BD-1x | あ。 | Must | | |"))],
     expected: /FORMAT.*BD-1x/,
+  },
+  {
+    name: "an item cut off from its table by a blank line",
+    files: [
+      pair(
+        "a",
+        en("| BD-01 | A. | Must | | |", "", "| BD-02 | B. | High | | |"),
+        ja("| BD-01 | あ。 | Must | | |", "", "| BD-02 | い。 | High | | |"),
+      ),
+    ],
+    expected: /TABLE.*a:5/,
   },
   {
     name: "a checklist without items",

@@ -2,7 +2,7 @@
 // Checks the review checklists (every */checklists/*.md outside examples/):
 // IDs are well-formed, use a known prefix, and are unique across the repository;
 // priorities are Must or Should; the Japanese file has the same IDs and priorities in the same order.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,34 +11,42 @@ const CONTENT_DIRS = ["phases", "management", "agile"];
 const PRIORITIES = new Set(["Must", "Should"]);
 const ID_FORMAT = /^([A-Z]+)-\d{2,3}$/;
 const HEADER = /^\|\s*ID\s*\|/;
+const ITEM_ROW = /^\|?\s*[A-Z]+-\d+\s*\|/;
 const SEPARATOR = /^\|[\s:|-]+\|$/;
 const PRIORITY_COLUMN = 2;
 
 const cells = (row) =>
   row
-    .trim()
     .slice(1, -1)
     .split(/(?<!\\)\|/)
     .map((cell) => cell.trim());
 
-/** Returns { id, priority, line } for every row of the tables whose first column is "ID". */
-export function parseItems(text) {
+/** Splits a checklist into the rows of its item tables and item rows that are outside of any table. */
+function scan(text) {
   const items = [];
+  const strays = [];
   let inFence = false;
   let inTable = false;
-  for (const [index, row] of text.split("\n").entries()) {
+  for (const [index, raw] of text.split("\n").entries()) {
+    const row = raw.trim();
+    const line = index + 1;
     if (row.startsWith("```")) inFence = !inFence;
-    if (inFence || !row.startsWith("|")) {
-      inTable = false;
-    } else if (HEADER.test(row)) {
+    const isTableRow = !inFence && row.startsWith("|");
+    if (isTableRow && HEADER.test(row)) {
       inTable = true;
-    } else if (inTable && !SEPARATOR.test(row.trim())) {
+    } else if (isTableRow && inTable) {
       const columns = cells(row);
-      items.push({ id: columns[0], priority: columns[PRIORITY_COLUMN], line: index + 1 });
+      if (!SEPARATOR.test(row)) items.push({ id: columns[0], priority: columns[PRIORITY_COLUMN], line });
+    } else {
+      inTable = false;
+      if (!inFence && ITEM_ROW.test(row)) strays.push(line);
     }
   }
-  return items;
+  return { items, strays };
 }
+
+/** Returns { id, priority, line } for every row of the tables whose first column is "ID". */
+export const parseItems = (text) => scan(text).items;
 
 /** Reads the allowed ID prefixes from the ID rule in CONTRIBUTING.md. */
 export function knownPrefixes(guide) {
@@ -79,8 +87,8 @@ function checkPair(name, enItems, jaItems) {
 
 function findDuplicates(checklists) {
   const places = new Map();
-  for (const { name, items } of checklists) {
-    for (const { id, line } of items) places.set(id, [...(places.get(id) ?? []), `${name}:${line}`]);
+  for (const { name, en } of checklists) {
+    for (const { id, line } of en.items) places.set(id, [...(places.get(id) ?? []), `${name}:${line}`]);
   }
   return [...places]
     .filter(([, where]) => where.length > 1)
@@ -89,12 +97,16 @@ function findDuplicates(checklists) {
 
 /** Checks [{ name, en, ja }] and returns a list of problems. */
 export function checkChecklists(files, prefixes) {
-  const checklists = files.map(({ name, en, ja }) => ({ name, items: parseItems(en), jaItems: parseItems(ja) }));
+  const checklists = files.map(({ name, en, ja }) => ({ name, en: scan(en), ja: scan(ja) }));
+  const strayRows = (name, language, { strays }) =>
+    strays.map((line) => `TABLE     ${name}:${line} (${language}) has an item row that is not part of a table`);
   return [
-    ...checklists.flatMap(({ name, items, jaItems }) => [
-      ...(items.length ? [] : [`EMPTY     ${name} has no checklist items`]),
-      ...items.flatMap((item) => checkItem(name, item, prefixes)),
-      ...checkPair(name, items, jaItems),
+    ...checklists.flatMap(({ name, en, ja }) => [
+      ...strayRows(name, "English", en),
+      ...strayRows(name, "Japanese", ja),
+      ...(en.items.length ? [] : [`EMPTY     ${name} has no checklist items`]),
+      ...en.items.flatMap((item) => checkItem(name, item, prefixes)),
+      ...checkPair(name, en.items, ja.items),
     ]),
     ...findDuplicates(checklists),
   ];
@@ -126,4 +138,5 @@ function main() {
   console.log(`Checklist check passed (${count} items in ${files.length} checklists).`);
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+// import.meta.url is the real path, so resolve symbolic links in the command line as well.
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

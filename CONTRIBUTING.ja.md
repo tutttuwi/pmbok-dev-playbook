@@ -28,7 +28,8 @@
 ├── agile/                 # アジャイル・ハイブリッド版: スクラムとの対応、DoR/DoD、スプリント雛形
 ├── examples/              # 架空のプロジェクトの記入例
 ├── slides/                # Marp スライド
-└── scripts/               # リポジトリ保守用スクリプト（日英ペアの確認など）
+├── scripts/               # リポジトリ保守用スクリプト（日英ペアの確認など）
+└── tests/                 # スクリプトのテスト
 ```
 
 ## 3. ファイル命名
@@ -119,7 +120,7 @@
 
 ## 8. プルリクエスト
 
-1. `./scripts/check-translations.sh` を実行し、すべての英語ファイルに日本語版があることを確認する。観点リストを変更した場合は、ID と優先度を検査する `node scripts/check-checklists.mjs` も実行する。
+1. `./scripts/check-translations.sh` を実行し、すべての英語ファイルに日本語版があることを確認する。観点リストを変更した場合は、ID と優先度を検査する `node scripts/check-checklists.mjs` も実行する。このスクリプトを変更した場合は、`node --test tests/*.test.mjs` でテストする。
 2. `npx markdownlint-cli2 "**/*.md"` を実行し、指摘を修正する。
 3. ページを追加した場合は `pip install -r requirements-docs.txt` の後に `python3 scripts/build_site.py --strict` を実行する。新しいファイルはサイトのナビゲーションに自動で追加される。
 4. 変更内容と理由を記載し、関連する Issue をリンクする。
