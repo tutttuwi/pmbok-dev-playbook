@@ -71,7 +71,7 @@ Omitted. The cloud platform hides layer 2, and AOMS adds no VLAN at headquarters
 | 172.16.0.4/30 | Headquarters | Private WAN, headquarters side |
 | 172.20.0.0/30 | Headquarters | Link between HQ-FW and HQ-L3SW (existing) |
 | 172.20.10.0/24 | Headquarters | ERP (existing) |
-| 172.20.20.0/24 | Headquarters | Sales-admin staff PCs (existing) |
+| 172.20.20.0/24 | Headquarters | PCs of sales-admin staff and system administrators (existing; Staff-PC in the diagrams) |
 
 ### 3.2 Devices and Nodes
 
@@ -94,7 +94,7 @@ Flows not listed here are denied.
 | ID | Source | Destination | Protocol / port | Purpose | Interface |
 |---|---|---|---|---|---|
 | NF-01 | Customer-PC | Edge-WAF-LB | TCP 443 (HTTPS) | Customer screens and order API | - |
-| NF-02 | Staff-PC | Edge-WAF-LB (through the Internet) | TCP 443 (HTTPS) | Exception order review | - |
+| NF-02 | Staff-PC | Edge-WAF-LB (through the Internet) | TCP 443 (HTTPS) | Exception order review by sales-admin staff; configuration by system administrators | - |
 | NF-03 | Edge-WAF-LB | App-a, App-c | TCP 8443 (HTTPS) | Requests to the order API | - |
 | NF-04 | App-a, App-c | Data-a, Data-c | TCP 5432, 6379, 5671 (TLS) | Database, cache, message queue | - |
 | NF-05 | App-a, App-c | ERP (through Private-WAN) | TCP 443 (HTTPS) | Order registration, stock inquiry | IF-001, IF-002 |
@@ -102,7 +102,8 @@ Flows not listed here are denied.
 | NF-07 | App-a, App-c | ERP (through Private-WAN) | TCP 22 (SFTP) | Batch BAT-001 fetches the customer master file | IF-004 |
 | NF-08 | App-a, App-c | Mail-API (through NAT-GW) | TCP 443 (HTTPS) | Notifications | IF-005 |
 | NF-09 | App-a, App-c | Company-SSO (through NAT-GW) | TCP 443 (HTTPS) | OIDC token and key retrieval | - |
-| NF-10 | Staff-PC | Company-SSO (through the Internet) | TCP 443 (HTTPS) | Sales-admin staff sign-in (OIDC, MFA) | - |
+| NF-10 | Staff-PC | Company-SSO (through the Internet) | TCP 443 (HTTPS) | Sign-in of sales-admin staff and system administrators (OIDC, MFA) | - |
+| NF-11 | Staff-PC | Cloud console (through the Internet; not in the diagrams) | TCP 443 (HTTPS) | Administration by system administrators | - |
 
 The carrier accepts calls only from registered addresses. NAT-GW therefore uses one fixed address (203.0.113.18), which is registered with the carrier before external integration testing and again for production.
 
@@ -115,10 +116,10 @@ The carrier accepts calls only from registered addresses. NAT-GW therefore uses 
 | Customer line or Customer-RT | One customer company cannot place orders | Outside AOMS: the customer orders by phone | - |
 | Private-WAN or ERP | Orders do not reach the ERP; stock inquiry fails | Accepted single line: orders wait in the queue ([ADR-001](03-adr-001-async-erp-integration.md)) and are delivered after recovery. Approved by Ito at G2 | NFR-RE-03 |
 | HQ-FW, HQ-L3SW, or a cable at headquarters | One unit or path of the pair is lost; no effect on AOMS after failover | Existing active / standby pair. If both units fail, the effects of the Private-WAN and headquarters Internet line rows apply together | NFR-RE-03 |
-| Company-SSO | Staff cannot sign in; exception orders wait. Customer orders are not affected | Accepted: the service is run by the IT Division for the whole company, and staff handle urgent orders by phone. Approved by Ito at G2 | NFR-RE-03 |
+| Company-SSO | Staff cannot sign in; exception orders and configuration changes wait. Customer orders are not affected | Accepted: the service is run by the IT Division for the whole company, and staff handle urgent orders by phone. Approved by Ito at G2 | NFR-RE-03 |
 | Carrier-API or its path | Shipments are not requested | Retry from the queue | NFR-RE-03 |
 | Mail-API or its path | Notifications are delayed; orders are not affected | Retry; the order status stays visible on the screen | NFR-RE-03 |
-| Headquarters Internet line | Staff cannot open AOMS or sign in; exception orders wait. Customer orders are not affected | Existing pair of lines from two carriers, drawn as one. If both lines fail, the effect is the same as for Company-SSO | NFR-RE-03 |
+| Headquarters Internet line | Staff cannot open AOMS or sign in; exception orders and configuration changes wait. Customer orders are not affected | Existing pair of lines from two carriers, drawn as one. If both lines fail, the effect is the same as for Company-SSO | NFR-RE-03 |
 
 | Link | Peak demand | Bandwidth | Headroom |
 |---|---|---|---|
@@ -129,7 +130,7 @@ The carrier accepts calls only from registered addresses. NAT-GW therefore uses 
 | Item | Design |
 |---|---|
 | Monitoring | Private-WAN status, NAT-GW connection errors, WAF blocks; queue alerts cover delayed ERP delivery |
-| Administrative access | Cloud console through company SSO with MFA; no inbound administration port |
+| Administrative access | Cloud console through company SSO with MFA (NF-10, NF-11); no inbound administration port |
 | Change procedure | Change `aoms-production.sketch.txt`, render, and review the source and the diagrams together |
 
 ## 7. Open Issues
