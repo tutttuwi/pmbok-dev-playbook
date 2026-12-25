@@ -132,6 +132,7 @@ Network diagrams (sites, devices, VLANs, subnets) are drawn with [Cisco Network 
 
 - The source is a text file named `<name>.sketch.txt` in a `network/` directory next to the document. It holds one Network Sketcher `add`, `rename`, or `delete` command per line; start from the [sample](phases/03-basic-design/templates/network/sample-network.sketch.txt).
 - The script writes `<name>.l1.svg` (cabling), `<name>.l2.svg` (VLANs), and `<name>.l3.svg` (subnets). Limit the output with a comment such as `# layers: l1 l3`. Do not edit the SVG files by hand.
+- After rendering, check in the diagram that your change is there. The script stops when Network Sketcher reports a failure, but some commands report success without changing anything, such as `rename area` with a misspelled area name.
 - Use English device names, because both languages share the same SVG files. Describe each diagram in the image's alternative text in the language of the document.
 - Rendering needs Python 3.12 or later (CI uses 3.14).
 - Use private (RFC 1918) or documentation (RFC 5737) addresses only.

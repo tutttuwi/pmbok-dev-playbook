@@ -132,6 +132,7 @@
 
 - 元データは `<name>.sketch.txt` というテキストファイルで、文書の隣の `network/` ディレクトリに置く。Network Sketcher の `add`、`rename`、`delete` コマンドを 1 行に 1 つ書く。[サンプル](phases/03-basic-design/templates/network/sample-network.sketch.txt) を出発点にする。
 - スクリプトは `<name>.l1.svg`（配線）、`<name>.l2.svg`（VLAN）、`<name>.l3.svg`（サブネット）を出力する。`# layers: l1 l3` のようなコメントで出力を絞れる。SVG ファイルは手で編集しない。
+- 描画したら、変更が図に反映されたことを確かめる。Network Sketcher が失敗を報告すればスクリプトは止まるが、エリア名を誤記した `rename area` のように、何も変えずに成功と報告するコマンドもある。
 - SVG は日英で共用するため、機器名は英語にする。図の内容は、画像の代替テキストに文書の言語で書く。
 - 描画には Python 3.12 以降が必要になる（CI は 3.14 を使う）。
 - アドレスは、プライベートアドレス（RFC 1918）か文書用アドレス（RFC 5737）だけを使う。

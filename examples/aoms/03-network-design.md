@@ -80,9 +80,12 @@ Omitted. The cloud platform hides layer 2, and AOMS adds no VLAN at headquarters
 | Edge-WAF-LB | CDN for static assets, TLS termination, WAF, load balancing | Managed, multi-zone | AOMS operations |
 | NAT-GW | Fixed source address for calls to external services | Managed, multi-zone | AOMS operations |
 | Private-GW | Cloud end of the private WAN | Managed, multi-zone | AOMS operations |
+| VPC-Router | Routing between the cloud subnets | Managed, multi-zone | AOMS operations |
 | App-a, App-c | Containers in two zones | Active / active | AOMS operations |
 | Data-a, Data-c | Data stores in two zones | Primary / standby | AOMS operations |
 | HQ-FW, HQ-L3SW | Headquarters firewall and core switch (existing) | Active / standby pairs, each drawn as one node | IT Division |
+
+Customer devices, external services, the ERP, and staff PCs are not listed because their owners manage them.
 
 ## 4. Communication Flows
 
@@ -111,7 +114,7 @@ The carrier accepts calls only from registered addresses. NAT-GW therefore uses 
 | Edge-WAF-LB, NAT-GW, Private-GW, VPC-Router, or the cloud Internet connection | No effect on AOMS after failover | Managed services that the cloud platform runs across zones | NFR-RE-03 |
 | Customer line or Customer-RT | One customer company cannot place orders | Outside AOMS: the customer orders by phone | - |
 | Private-WAN or ERP | Orders do not reach the ERP; stock inquiry fails | Accepted single line: orders wait in the queue ([ADR-001](03-adr-001-async-erp-integration.md)) and are delivered after recovery. Approved by Ito at G2 | NFR-RE-03 |
-| HQ-FW or HQ-L3SW | One unit of the pair is lost; no effect on AOMS after failover | Existing active / standby pair. If both units fail, the effects of the Private-WAN and headquarters Internet line rows apply together | NFR-RE-03 |
+| HQ-FW, HQ-L3SW, or a cable at headquarters | One unit or path of the pair is lost; no effect on AOMS after failover | Existing active / standby pair. If both units fail, the effects of the Private-WAN and headquarters Internet line rows apply together | NFR-RE-03 |
 | Company-SSO | Staff cannot sign in; exception orders wait. Customer orders are not affected | Accepted: the service is run by the IT Division for the whole company, and staff handle urgent orders by phone. Approved by Ito at G2 | NFR-RE-03 |
 | Carrier-API or its path | Shipments are not requested | Retry from the queue | NFR-RE-03 |
 | Mail-API or its path | Notifications are delayed; orders are not affected | Retry; the order status stays visible on the screen | NFR-RE-03 |

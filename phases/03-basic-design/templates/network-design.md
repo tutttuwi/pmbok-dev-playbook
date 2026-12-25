@@ -109,6 +109,7 @@ Address translation: Branch-RT translates branch PCs to 198.51.100.2, and FW-1 t
 | Data center Internet line | All external access stops | Accepted: the carrier restores the line within 4 hours under the service agreement. Approved by {{APPROVER}} | NFR-RE-04 |
 | FW-1 | All external access stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 | L3SW-1, L2SW-1, L2SW-2 | The system stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
+| Cables at the branch and in the data center | The branch cannot use the system, or the system stops | Accepted: spare cables on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 | Web-1, App-1, DB-1 | The system stops | Accepted: restored from backup to a spare server within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 
 | Link | Peak demand | Bandwidth | Headroom |
