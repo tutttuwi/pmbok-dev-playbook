@@ -59,14 +59,32 @@ def test_parse_source_rejects_invalid_input(tmp_path: Path, text: str, message: 
         "[Error] Invalid direction 'SIDEWAYS'. Valid directions: UP, DOWN, LEFT, RIGHT",
         "[Warning] Device/Entry 'Web1' not found (skipped)",
         "[Warning] Empty device name (skipped)",
+        "No matching entry found for hostname: L3SW1",
+        "10.0.10.0/24 does not exist in the ip address. No change made",
+        "Vlan10 already exists in the l2 segments. No change made",
+        "Device 'Web-1' already exists in position_shape",
+        "SW1:GE 0/1 already in Port-channel 1",
+        "Port not found: SW1:GE 0/9",
+        "Invalid virtual port name: Vlan",
+        "Missing subnet mask: 10.0.0.1",
+        "No valid segments",
+        "Segments must be a list or string",
+        "Failed to parse entries",
     ],
 )
 def test_find_problem_detects_failures_reported_with_exit_code_zero(output: str) -> None:
     assert rnd.find_problem(output)
 
 
-def test_find_problem_accepts_normal_output() -> None:
-    assert rnd.find_problem("--- Device added --- sw4 relative to sw1\n[Info] Syncing") is None
+@pytest.mark.parametrize(
+    "output",
+    [
+        "--- Device added --- sw4 relative to sw1\n[Info] Syncing",
+        "[Step 8/8] L2/L3 sync SKIPPED (deferred)",
+    ],
+)
+def test_find_problem_accepts_normal_output(output: str) -> None:
+    assert rnd.find_problem(output) is None
 
 
 def test_output_path_is_next_to_the_source() -> None:

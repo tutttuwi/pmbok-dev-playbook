@@ -42,11 +42,13 @@ LAYER_EXPORTS: Mapping[str, tuple[str, ...]] = {
 ALLOWED_VERBS = frozenset({"add", "rename", "delete"})
 
 LAYERS_COMMENT = re.compile(r"^#\s*layers:(.*)$")
-# The engine exits with code 0 even when a command fails, so its output has to be inspected.
+# The engine exits with code 0 even when a command fails or changes nothing, and its messages have
+# no common format. Look for the words it uses for failures instead of listing every message.
 PROBLEM = re.compile(
-    r"\[(?i:error)\]|\[WARNING\] No |\[Warning\] .*(?:not found|skipped)"
-    r"|Input must start with|entry\(ies\) with errors|Not found:|^\s*Error:",
-    re.M,
+    r"\[(?:error|warning)\]|^\s*error\b|\berror:|with errors|\bfailed\b"
+    r"|\bnot found\b|\bno (?:matching|valid|change)\b|\bdoes not exist\b|\balready (?:exists|in|used)\b"
+    r"|\binvalid\b|\bmissing\b|\bmust (?:be|start)\b|\b[1-9]\d* skipped\b",
+    re.I,
 )
 
 
