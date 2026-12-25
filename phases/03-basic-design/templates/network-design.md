@@ -75,8 +75,10 @@ Address translation: Branch-RT translates branch PCs to 198.51.100.2, and FW-1 t
 
 | Name | Role | Redundancy | Owner |
 |---|---|---|---|
+| Branch-RT | Branch router, address translation | None (accepted in section 5) | {{TEAM}} |
 | FW-1 | Firewall, Internet boundary, address translation | None (accepted in section 5) | {{TEAM}} |
 | L3SW-1, L2SW-1, L2SW-2 | Routing between VLANs and server access | None (accepted in section 5) | {{TEAM}} |
+| Web-1, App-1, DB-1 | Web, application, and database servers | None (accepted in section 5) | {{TEAM}} |
 
 ### 3.3 Name Resolution, Time, and Certificates
 
@@ -98,17 +100,20 @@ Address translation: Branch-RT translates branch PCs to 198.51.100.2, and FW-1 t
 
 ## 5. Availability and Capacity
 
-> 📝 **Guidance:** Walk through each link and device and ask what happens when it fails. Record accepted single points of failure with a reason and an approver.
+> 📝 **Guidance:** Walk through each link and device and ask what happens when it fails. Every link and device in the diagrams of section 2, except user PCs, appears in this table. Record accepted single points of failure with a reason and an approver.
 
 | Failure point | Effect | Countermeasure | Target / NFR |
 |---|---|---|---|
-| Branch Internet line | Branch cannot use the system | Accepted: branch switches to a mobile line. Approved by {{APPROVER}} | NFR-RE-04 |
+| Branch Internet line | Branch cannot use the system | Accepted: the carrier restores the line within 4 hours under the service agreement. Approved by {{APPROVER}} | NFR-RE-04 |
+| Branch-RT | Branch cannot use the system | Accepted: spare unit at the branch, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 | Data center Internet line | All external access stops | Accepted: the carrier restores the line within 4 hours under the service agreement. Approved by {{APPROVER}} | NFR-RE-04 |
 | FW-1 | All external access stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 | L3SW-1, L2SW-1, L2SW-2 | The system stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
+| Web-1, App-1, DB-1 | The system stops | Accepted: restored from backup to a spare server within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 
 | Link | Peak demand | Bandwidth | Headroom |
 |---|---|---|---|
+| Branch Internet line | 20 Mbps | 100 Mbps | 5× |
 | Data center Internet line | 20 Mbps | 100 Mbps | 5× |
 
 ## 6. Operation

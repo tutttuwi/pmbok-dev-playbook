@@ -107,11 +107,15 @@ The carrier accepts calls only from registered addresses. NAT-GW therefore uses 
 
 | Failure point | Effect | Countermeasure | Target / NFR |
 |---|---|---|---|
-| One cloud zone | Half of the containers and one data node are lost | Load balancer stops sending traffic to the zone; standby is promoted | NFR-RE-03 |
-| Private-WAN | Orders do not reach the ERP; stock inquiry fails | Accepted single line: orders wait in the queue ([ADR-001](03-adr-001-async-erp-integration.md)) and are delivered after recovery. Approved by Ito at G2 | NFR-RE-03 |
-| HQ-FW or HQ-L3SW | One unit of the pair is lost; no effect on AOMS after failover | Existing active / standby pair. If both units fail, the effect is the same as for Private-WAN | NFR-RE-03 |
+| One cloud zone (App-a and Data-a, or App-c and Data-c) | Half of the containers and one data node are lost | Load balancer stops sending traffic to the zone; standby is promoted | NFR-RE-03 |
+| Edge-WAF-LB, NAT-GW, Private-GW, VPC-Router, or the cloud Internet connection | No effect on AOMS after failover | Managed services that the cloud platform runs across zones | NFR-RE-03 |
+| Customer line or Customer-RT | One customer company cannot place orders | Outside AOMS: the customer orders by phone | - |
+| Private-WAN or ERP | Orders do not reach the ERP; stock inquiry fails | Accepted single line: orders wait in the queue ([ADR-001](03-adr-001-async-erp-integration.md)) and are delivered after recovery. Approved by Ito at G2 | NFR-RE-03 |
+| HQ-FW or HQ-L3SW | One unit of the pair is lost; no effect on AOMS after failover | Existing active / standby pair. If both units fail, the effects of the Private-WAN and headquarters Internet line rows apply together | NFR-RE-03 |
 | Company-SSO | Staff cannot sign in; exception orders wait. Customer orders are not affected | Accepted: the service is run by the IT Division for the whole company, and staff handle urgent orders by phone. Approved by Ito at G2 | NFR-RE-03 |
 | Carrier-API or its path | Shipments are not requested | Retry from the queue | NFR-RE-03 |
+| Mail-API or its path | Notifications are delayed; orders are not affected | Retry; the order status stays visible on the screen | NFR-RE-03 |
+| Headquarters Internet line | Staff cannot open AOMS or sign in; exception orders wait. Customer orders are not affected | Existing pair of lines from two carriers, drawn as one. If both lines fail, the effect is the same as for Company-SSO | NFR-RE-03 |
 
 | Link | Peak demand | Bandwidth | Headroom |
 |---|---|---|---|
