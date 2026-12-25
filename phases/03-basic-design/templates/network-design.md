@@ -102,7 +102,8 @@ Address translation: Branch-RT translates branch PCs to 198.51.100.2, and FW-1 t
 
 | Failure point | Effect | Countermeasure | Target / NFR |
 |---|---|---|---|
-| Internet line | Branch cannot use the system | Accepted: branch switches to a mobile line. Approved by {{APPROVER}} | NFR-RE-04 |
+| Branch Internet line | Branch cannot use the system | Accepted: branch switches to a mobile line. Approved by {{APPROVER}} | NFR-RE-04 |
+| Data center Internet line | All external access stops | Accepted: the carrier restores the line within 4 hours under the service agreement. Approved by {{APPROVER}} | NFR-RE-04 |
 | FW-1 | All external access stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 | L3SW-1, L2SW-1, L2SW-2 | The system stops | Accepted: spare unit on site, replaced within 4 hours. Approved by {{APPROVER}} | NFR-RE-04 |
 
