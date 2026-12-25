@@ -1,0 +1,29 @@
+# Sample network for the network design template (Cisco Network Sketcher commands).
+# Copy this file, change it to your network, and run scripts/render_network_diagrams.py.
+# Addresses are private (RFC 1918) or documentation (RFC 5737) addresses.
+# layers: l1 l2 l3
+
+# 1. Areas (sites). An area whose name ends with _wp_ holds waypoints: WAN, Internet, carrier networks.
+add area_location "[['Branch'],['WAN_wp_'],['Data-Center']]"
+rename device 'WAN' 'Internet'
+
+# 2. Devices, from top (core) to bottom (servers). '' leaves a cell empty.
+add device_location "['Branch',[['Branch-PC'],['Branch-RT']]]"
+add device_location "['Data-Center',[['','FW-1',''],['','L3SW-1',''],['L2SW-1','','L2SW-2'],['Web-1','App-1','DB-1']]]"
+
+# 3. Cabling: [from device, to device, from port, to port]
+add l1_link_bulk "[['Branch-PC','Branch-RT','GigabitEthernet 0/0','GigabitEthernet 0/1'],['Branch-RT','Internet','GigabitEthernet 0/0','port 0'],['Internet','FW-1','port 1','GigabitEthernet 0/0'],['FW-1','L3SW-1','GigabitEthernet 0/1','GigabitEthernet 0/1']]"
+add l1_link_bulk "[['L3SW-1','L2SW-1','GigabitEthernet 0/2','GigabitEthernet 0/1'],['L3SW-1','L2SW-2','GigabitEthernet 0/3','GigabitEthernet 0/1'],['L2SW-1','Web-1','GigabitEthernet 0/2','GigabitEthernet 0/0'],['L2SW-1','App-1','GigabitEthernet 0/3','GigabitEthernet 0/0'],['L2SW-2','DB-1','GigabitEthernet 0/2','GigabitEthernet 0/0']]"
+rename port_info_bulk "[[['Branch-PC','Branch-RT','FW-1','L3SW-1','L2SW-1','L2SW-2','Web-1','App-1','DB-1'],'_ALL_',['1Gbps','Full','1000BASE-T']],['Internet','_ALL_',['N/A','N/A','N/A']]]"
+
+# 4. VLANs: 10 = web, 20 = application, 30 = database. Gateways are on L3SW-1.
+add virtual_port_bulk "[['L3SW-1',['Vlan 10','Vlan 20','Vlan 30']]]"
+add l2_segment_bulk "[['L3SW-1','GigabitEthernet 0/2',['Vlan10','Vlan20']],['L3SW-1','GigabitEthernet 0/3',['Vlan30']],['L3SW-1','Vlan 10',['Vlan10']],['L3SW-1','Vlan 20',['Vlan20']],['L3SW-1','Vlan 30',['Vlan30']]]"
+add l2_segment_bulk "[['L2SW-1','GigabitEthernet 0/1',['Vlan10','Vlan20']],['L2SW-1','GigabitEthernet 0/2',['Vlan10']],['L2SW-1','GigabitEthernet 0/3',['Vlan20']],['L2SW-2',['GigabitEthernet 0/1','GigabitEthernet 0/2'],['Vlan30']]]"
+
+# 5. IP addresses
+add ip_address_bulk "[['Branch-PC','GigabitEthernet 0/0',['192.168.10.10/24']],['Branch-RT','GigabitEthernet 0/1',['192.168.10.1/24']],['Branch-RT','GigabitEthernet 0/0',['198.51.100.2/30']],['Internet','port 0',['198.51.100.1/30']],['Internet','port 1',['203.0.113.1/29']],['FW-1','GigabitEthernet 0/0',['203.0.113.2/29']]]"
+add ip_address_bulk "[['FW-1','GigabitEthernet 0/1',['10.0.0.1/30']],['L3SW-1','GigabitEthernet 0/1',['10.0.0.2/30']],['L3SW-1','Vlan 10',['10.0.10.1/24']],['L3SW-1','Vlan 20',['10.0.20.1/24']],['L3SW-1','Vlan 30',['10.0.30.1/24']],['Web-1','GigabitEthernet 0/0',['10.0.10.11/24']],['App-1','GigabitEthernet 0/0',['10.0.20.11/24']],['DB-1','GigabitEthernet 0/0',['10.0.30.11/24']]]"
+
+# 6. Device attributes. Stencil Type selects the Cisco icon when the design is exported to draw.io.
+rename attribute_bulk "[['Device Name','Default','Model','OS','Stencil Type'],['Branch-PC','DEVICE','','','PC'],['Branch-RT','DEVICE','','','Router'],['Internet','WayPoint','','','Cloud'],['FW-1','DEVICE','','','Firewall'],['L3SW-1','DEVICE','','','L3Switch'],['L2SW-1','DEVICE','','','Switch'],['L2SW-2','DEVICE','','','Switch'],['Web-1','DEVICE','','','Server'],['App-1','DEVICE','','','Server'],['DB-1','DEVICE','','','Server']]"

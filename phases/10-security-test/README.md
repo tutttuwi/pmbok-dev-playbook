@@ -39,6 +39,7 @@ Security testing is a non-functional verification paired with [Requirements Anal
 |---|---|
 | Non-functional / security requirements, ASVS level | Phase 02 |
 | Architecture, data flows, external interfaces | Phase 03 basic design |
+| Network design (zones, communication flows) | Phase 03 basic design |
 | API specifications, authentication and session design | Phase 04 detailed design |
 | Source code, dependency manifests, IaC, container images | Phase 05 |
 | Integration test results, known defects | Phases 07, 08 |

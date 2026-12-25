@@ -25,6 +25,7 @@ This plan defines how {{SYSTEM_NAME}} is tested with external systems and subsys
 | Related document | ID / Link |
 |---|---|
 | Interface specification | {{PROJECT}}-IF-001 |
+| Network design | {{PROJECT}}-BD-005 |
 | Integration test report | {{PROJECT}}-ITR-001 |
 | Communication plan | {{PROJECT}}-COM-001 |
 

@@ -24,7 +24,7 @@ while IFS= read -r -d '' en; do
       errors=$((errors + 1))
     fi
   done
-done < <(find . -name '*.md' ! -name '*.ja.md' ! -path './.github/*' ! -path './node_modules/*' ! -path './build/*' -print0)
+done < <(find . -name '*.md' ! -name '*.ja.md' ! -path './.*/*' ! -path './node_modules/*' ! -path './build/*' -print0)
 
 while IFS= read -r -d '' ja; do
   en="${ja%.ja.md}.md"
@@ -32,7 +32,7 @@ while IFS= read -r -d '' ja; do
     echo "ORPHAN JA  : $ja (no $en)"
     errors=$((errors + 1))
   fi
-done < <(find . -name '*.ja.md' ! -path './node_modules/*' ! -path './build/*' -print0)
+done < <(find . -name '*.ja.md' ! -path './.*/*' ! -path './node_modules/*' ! -path './build/*' -print0)
 
 if [[ "$errors" -gt 0 ]]; then
   echo "Translation check failed with $errors error(s)."

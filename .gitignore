@@ -3,3 +3,5 @@ node_modules/
 *.html
 *.pdf
 build/
+__pycache__/
+.pytest_cache/

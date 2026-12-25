@@ -25,7 +25,7 @@
 | Item | Value |
 |---|---|
 | DBMS and version | PostgreSQL 16 (example) |
-| Logical model reference | {{PROJECT}}-BD-005 Data model |
+| Logical model reference | {{PROJECT}}-BD-004 Data model |
 | Schemas | `app` (application), `audit` (audit trail), `batch` (work tables) |
 | Character set / collation | UTF-8 / `C` for codes, `ja-x-icu` for names |
 | Time zone | UTC stored, converted at presentation |

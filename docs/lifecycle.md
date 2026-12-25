@@ -74,7 +74,7 @@ flowchart LR
 |---|---|---|
 | 02 Requirements | 11 System Integration Test | Functional requirements, business scenarios, use cases |
 | 02 Requirements (non-functional) | 09 Performance Test, 10 Security Test | Non-functional requirements, SLOs, security requirements |
-| 03 Basic Design | 08 External Integration Test | Interface specification, screen specification, architecture |
+| 03 Basic Design | 08 External Integration Test | Interface specification, screen specification, network design, architecture |
 | 04 Detailed Design | 07 Integration Test | Module design, API specification, sequence diagrams |
 | 05 Implementation | 06 Unit Test | Source code, detailed design of each unit |
 
@@ -120,7 +120,7 @@ Possible gate outcomes:
 | Risk register, issue log | C | U | U | U | U | U | U | U | U | U | U | U | |
 | Requirements definition, NFR | | C | R | R | | | | | R | R | R | | R |
 | Traceability matrix | | C | U | U | U | U | U | U | U | U | U | R | |
-| Basic design, ADR, screen, interface, data model | | | C | R | R | | | R | R | R | R | | R |
+| Basic design, network design, ADR, screen, interface, data model | | | C | R | R | | | R | R | R | R | | R |
 | Detailed design, API, physical DB, batch | | | | C | R | R | R | | R | | | | R |
 | Coding standards, workflow, environment | | | | | C | R | R | | | | | | |
 | Unit test plan / spec / report | | | | | | C | | | | | | | |

@@ -35,6 +35,7 @@
 |---|---|
 | Non-functional requirements (security) | {{PROJECT}}-REQ-002 |
 | Basic design document | {{PROJECT}}-BD-001 |
+| Network design | {{PROJECT}}-BD-005 |
 | Security test plan | {{PROJECT}}-SEC-002 |
 
 ## 2. System Overview

@@ -10,7 +10,7 @@ A text-only, bilingual playbook for running software development projects in lin
 
 **Read it as a website: <https://tutttuwi.github.io/pmbok-dev-playbook/>** (English / 日本語)
 
-Everything is written in Markdown, [Mermaid](https://mermaid.js.org/), and [Marp](https://marp.app/). There are no Excel, Word, or PowerPoint files, so every document can be diffed, reviewed in pull requests, and versioned with the code.
+Everything is written in Markdown, [Mermaid](https://mermaid.js.org/), and [Marp](https://marp.app/). Network diagrams are rendered to SVG with [Cisco Network Sketcher](https://github.com/cisco-open/network-sketcher) from text sources. There are no Excel, Word, or PowerPoint files, so every document can be diffed, reviewed in pull requests, and versioned with the code.
 
 ## Lifecycle at a Glance
 
@@ -43,7 +43,7 @@ See [Lifecycle Overview](docs/lifecycle.md) for the V-model, phase gates, and th
 |---|---|---|---|---|
 | 01 | Concept and Initiation | [Guide](phases/01-concept/README.md) | [Concept proposal](phases/01-concept/templates/concept-proposal.md), [Business case](phases/01-concept/templates/business-case.md), [Project charter](phases/01-concept/templates/project-charter.md) | [Checklist](phases/01-concept/checklists/review-checklist.md) |
 | 02 | Requirements Analysis and Definition | [Guide](phases/02-requirements/README.md) | [Requirements definition](phases/02-requirements/templates/requirements-definition.md), [Non-functional requirements](phases/02-requirements/templates/non-functional-requirements.md), [Use case](phases/02-requirements/templates/use-case-specification.md), [Traceability matrix](phases/02-requirements/templates/requirements-traceability-matrix.md) | [Checklist](phases/02-requirements/checklists/review-checklist.md) |
-| 03 | Basic Design | [Guide](phases/03-basic-design/README.md) | [Basic design](phases/03-basic-design/templates/basic-design-document.md), [ADR](phases/03-basic-design/templates/architecture-decision-record.md), [Screen](phases/03-basic-design/templates/screen-specification.md), [Interface](phases/03-basic-design/templates/interface-specification.md), [Data model](phases/03-basic-design/templates/data-model.md) | [Checklist](phases/03-basic-design/checklists/review-checklist.md) |
+| 03 | Basic Design | [Guide](phases/03-basic-design/README.md) | [Basic design](phases/03-basic-design/templates/basic-design-document.md), [ADR](phases/03-basic-design/templates/architecture-decision-record.md), [Screen](phases/03-basic-design/templates/screen-specification.md), [Interface](phases/03-basic-design/templates/interface-specification.md), [Data model](phases/03-basic-design/templates/data-model.md), [Network](phases/03-basic-design/templates/network-design.md) | [Checklist](phases/03-basic-design/checklists/review-checklist.md) |
 | 04 | Detailed Design | [Guide](phases/04-detailed-design/README.md) | [Detailed design](phases/04-detailed-design/templates/detailed-design-document.md), [API](phases/04-detailed-design/templates/api-specification.md), [Physical DB](phases/04-detailed-design/templates/physical-database-design.md), [Batch job](phases/04-detailed-design/templates/batch-job-design.md) | [Checklist](phases/04-detailed-design/checklists/review-checklist.md) |
 | 05 | Implementation | [Guide](phases/05-implementation/README.md) | [Coding standards](phases/05-implementation/templates/coding-standards.md), [Development workflow](phases/05-implementation/templates/development-workflow.md), [Environment setup](phases/05-implementation/templates/environment-setup.md) | [Checklist](phases/05-implementation/checklists/review-checklist.md) |
 | 06 | Unit Test | [Guide](phases/06-unit-test/README.md) | [Plan](phases/06-unit-test/templates/unit-test-plan.md), [Specification](phases/06-unit-test/templates/unit-test-specification.md), [Report](phases/06-unit-test/templates/unit-test-report.md) | [Checklist](phases/06-unit-test/checklists/review-checklist.md) |
@@ -65,7 +65,7 @@ The [agile edition](agile/README.md) maps the 13 phases to Scrum events and arti
 
 ## Filled-in Examples
 
-The [AOMS example](examples/aoms/README.md) shows 19 documents filled in for one fictional project — a B2B order management system integrated with an ERP — from the project charter to the first production incident postmortem. See [examples](examples/README.md).
+The [AOMS example](examples/aoms/README.md) shows 20 documents filled in for one fictional project — a B2B order management system integrated with an ERP — from the project charter to the first production incident postmortem. See [examples](examples/README.md).
 
 ## Reference Documents
 

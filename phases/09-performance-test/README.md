@@ -42,6 +42,7 @@ Performance test verifies the non-functional requirements defined in [Requiremen
 |---|---|
 | Non-functional requirements (performance, capacity, scalability) | [Phase 02](../02-requirements/templates/non-functional-requirements.md) |
 | Architecture and infrastructure design | [Phase 03](../03-basic-design/templates/basic-design-document.md) |
+| Network design (bandwidth and peak demand) | [Phase 03](../03-basic-design/templates/network-design.md) |
 | Physical DB design, batch job design | [Phase 04](../04-detailed-design/README.md) |
 | Business volume forecasts, access logs of the current system | Business owner / Ops |
 | External integration test report (environment differences) | [Phase 08](../08-external-integration-test/templates/external-integration-test-report.md) |

@@ -58,7 +58,7 @@
 | Deliverable class | Review type | Participants | Checklist | Exit condition |
 |---|---|---|---|---|
 | Requirements definition, NFR | Formal inspection + business walkthrough | BO, Architect, Test Lead, QA, Ops, Security | Phase 02 review checklist | All Critical/High findings closed; BO sign-off |
-| Basic design, ADRs, interface specs | Formal inspection | Architect, Tech Lead, Ops, Security, partner (for interfaces) | Phase 03 review checklist | Findings closed; design baseline approved |
+| Basic design, ADRs, interface specs, network design | Formal inspection | Architect, Tech Lead, Ops, Security, partner (for interfaces) | Phase 03 review checklist | Findings closed; design baseline approved |
 | Detailed design | Peer review | Tech Lead, developers | Phase 04 review checklist | Findings closed |
 | Source code | Pull request review (1-2 reviewers) + static analysis | Developers, Tech Lead | Coding standards | Approved PR; quality gate passed |
 | Test plans and specifications | Peer review + QA sampling | Test Lead, Tech Lead, BO (for SIT) | Phase 06-11 review checklists | Findings closed |

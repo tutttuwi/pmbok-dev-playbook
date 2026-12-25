@@ -35,6 +35,7 @@
 | 画面仕様書 | [screen-specification.ja.md](screen-specification.ja.md) |
 | インターフェース仕様書 | [interface-specification.ja.md](interface-specification.ja.md) |
 | データモデル定義書 | [data-model.ja.md](data-model.ja.md) |
+| ネットワーク設計書 | [network-design.ja.md](network-design.ja.md) |
 | アーキテクチャ決定記録 | [architecture-decision-record.ja.md](architecture-decision-record.ja.md) |
 
 ## 2. システム概要
@@ -108,6 +109,8 @@ flowchart TB
 | 開発 | 開発者の結合確認 | 最小構成 | 擬似データ |
 | ステージング | 結合・システム・性能テスト | 本番相当 | マスキング済みの本番相当データ |
 | 本番 | 本番サービス | マルチゾーン | 実データ |
+
+ネットワーク図、サブネット、許可する通信フローは [ネットワーク設計書](network-design.ja.md) に記載する。
 
 ### 3.4 非機能要件の実現方式
 

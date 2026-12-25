@@ -42,6 +42,7 @@
 |---|---|
 | 非機能要件（性能、キャパシティ、拡張性） | [フェーズ 02](../02-requirements/templates/non-functional-requirements.ja.md) |
 | アーキテクチャ・インフラ設計 | [フェーズ 03](../03-basic-design/templates/basic-design-document.ja.md) |
+| ネットワーク設計書（帯域とピーク需要） | [フェーズ 03](../03-basic-design/templates/network-design.ja.md) |
 | 物理データベース設計書、バッチジョブ設計書 | [フェーズ 04](../04-detailed-design/README.ja.md) |
 | 業務量の予測、現行システムのアクセスログ | 業務オーナー／運用 |
 | 外部結合テスト報告書（環境差異） | [フェーズ 08](../08-external-integration-test/templates/external-integration-test-report.ja.md) |

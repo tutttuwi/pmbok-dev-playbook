@@ -38,6 +38,7 @@
 | インプット | 入手元 |
 |---|---|
 | インターフェース仕様書、基本設計書 | [フェーズ 03](../03-basic-design/templates/interface-specification.ja.md) |
+| ネットワーク設計書（ファイアウォール申請と疎通確認に使う通信フロー） | [フェーズ 03](../03-basic-design/templates/network-design.ja.md) |
 | API 仕様書、バッチジョブ設計書（ファイル連携） | [フェーズ 04](../04-detailed-design/README.ja.md) |
 | 内部結合テスト報告書 | [フェーズ 07](../07-integration-test/templates/integration-test-report.ja.md) |
 | ステークホルダー登録簿、コミュニケーション計画書 | [プロジェクトマネジメント](../../management/README.ja.md) |

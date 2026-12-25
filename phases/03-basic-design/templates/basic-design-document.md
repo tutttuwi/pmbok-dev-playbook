@@ -35,6 +35,7 @@
 | Screen specification | [screen-specification.md](screen-specification.md) |
 | Interface specification | [interface-specification.md](interface-specification.md) |
 | Data model | [data-model.md](data-model.md) |
+| Network design | [network-design.md](network-design.md) |
 | Architecture decision records | [architecture-decision-record.md](architecture-decision-record.md) |
 
 ## 2. System Overview
@@ -108,6 +109,8 @@ flowchart TB
 | Development | Developer integration | Minimal | Synthetic |
 | Staging | Integration, system, performance tests | Production-equivalent | Masked production-like |
 | Production | Live service | Multi-zone | Real |
+
+See the [network design](network-design.md) for network diagrams, subnets, and allowed communication flows.
 
 ### 3.4 NFR Realization
 

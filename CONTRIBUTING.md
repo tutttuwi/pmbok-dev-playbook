@@ -8,7 +8,7 @@ Thank you for improving this playbook. This guide defines the conventions every 
 
 | Rule | Description |
 |---|---|
-| Text-only formats | Use Markdown, [Marp](https://marp.app/) (slides), and [Mermaid](https://mermaid.js.org/) (diagrams). Do **not** commit binary office files such as `.xlsx`, `.docx`, or `.pptx`. |
+| Text-only formats | Use Markdown, [Marp](https://marp.app/) (slides), [Mermaid](https://mermaid.js.org/) (diagrams), and [Cisco Network Sketcher](https://github.com/cisco-open/network-sketcher) (network diagrams, see section 9). Do **not** commit binary office files such as `.xlsx`, `.docx`, or `.pptx`, or Network Sketcher master files (`.nsm`). |
 | Bilingual pairs | Every `xxx.md` written in English must have a Japanese counterpart named `xxx.ja.md` in the same directory, with the same structure and IDs. |
 | English is the source | The English file is the primary version. When you change it, update the Japanese file in the same pull request. |
 | No copied standard text | Do not paste text from the PMBOK® Guide or other copyrighted standards. Refer to concepts by name and explain them in your own words. |
@@ -93,7 +93,7 @@ Every template starts with a document control table and a revision history:
 - Placeholders use double braces: `{{SYSTEM_NAME}}`.
 - Writing guidance is a blockquote starting with `> 📝 **Guidance:**` (Japanese: `> 📝 **記入ガイド:**`). Authors delete guidance when the document is filled in.
 - Sections are numbered (`## 1. Introduction`). Provide at least one example row in tables.
-- Use Mermaid for diagrams (flowchart, sequence, ER, state, Gantt, C4-like flowcharts).
+- Use Mermaid for diagrams (flowchart, sequence, ER, state, Gantt, C4-like flowcharts) and Network Sketcher for network diagrams (section 9).
 
 ## 6. Review Checklist Conventions (`checklists/`)
 
@@ -123,4 +123,25 @@ Checklists use one table per category with these columns:
 1. Run `./scripts/check-translations.sh` and make sure every English file has a Japanese pair. If you changed a checklist, also run `node scripts/check-checklists.mjs`, which checks IDs and priorities. If you changed that script, run its tests with `node --test tests/*.test.mjs`.
 2. Run `npx markdownlint-cli2 "**/*.md"` and fix the reported issues.
 3. If you added a page, run `python3 scripts/build_site.py --strict` (after `pip install -r requirements-docs.txt`). New files appear in the site navigation automatically.
-4. Describe what changed and why, and link related issues.
+4. If you changed a network diagram, render it again (section 9) and commit the `.sketch.txt` source together with the SVG files.
+5. Describe what changed and why, and link related issues.
+
+## 9. Network Diagrams
+
+Network diagrams (sites, devices, VLANs, subnets) are drawn with [Cisco Network Sketcher](https://github.com/cisco-open/network-sketcher), an Apache-2.0 tool that works without PowerPoint or Excel. Keep using Mermaid for system context, container, data flow, and trust boundary diagrams.
+
+- The source is a text file named `<name>.sketch.txt` in a `network/` directory next to the document. It holds one Network Sketcher `add`, `rename`, or `delete` command per line; start from the [sample](phases/03-basic-design/templates/network/sample-network.sketch.txt).
+- The script writes `<name>.l1.svg` (cabling), `<name>.l2.svg` (VLANs), and `<name>.l3.svg` (subnets). Limit the output with a comment such as `# layers: l1 l3`. Do not edit the SVG files by hand.
+- After rendering, check in the diagram that your change is there. The script stops when Network Sketcher reports a failure, but some commands report success without changing anything, such as `rename area` with a misspelled area name.
+- Use English device names, because both languages share the same SVG files. Describe each diagram in the image's alternative text in the language of the document.
+- Rendering needs Python 3.12 or later (CI uses 3.14).
+- Use private (RFC 1918) or documentation (RFC 5737) addresses only.
+
+```bash
+git clone --depth 1 --branch Ver3.1.2y https://github.com/cisco-open/network-sketcher ../network-sketcher
+python3 -m venv ../network-sketcher-venv
+../network-sketcher-venv/bin/pip install -r requirements-network.txt
+NETWORK_SKETCHER_HOME=../network-sketcher ../network-sketcher-venv/bin/python scripts/render_network_diagrams.py
+```
+
+CI renders every source again and fails when a committed diagram is out of date. To move to a newer Network Sketcher version, update the version here and in `.github/workflows/network-diagrams.yml`, and render all diagrams again.

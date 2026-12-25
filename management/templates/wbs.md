@@ -53,6 +53,7 @@ mindmap
       3.1 Architecture and ADRs
       3.2 Screen and Interface Specs
       3.3 Logical Data Model
+      3.4 Network Design
     4 Detailed Design
       4.1 Module Design
       4.2 API Specification
