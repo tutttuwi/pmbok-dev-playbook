@@ -2,7 +2,7 @@
 
 [English](review-checklist.md) | [日本語](review-checklist.ja.md)
 
-本チェックリストは [基本設計書](../templates/basic-design-document.ja.md)、[アーキテクチャ決定記録](../templates/architecture-decision-record.ja.md)、[画面仕様書](../templates/screen-specification.ja.md)、[インターフェース仕様書](../templates/interface-specification.ja.md)、[データモデル定義書](../templates/data-model.ja.md) のレビューに用いる。[レビュープロセス](../../../docs/review-process.ja.md) に従って実施する。
+本チェックリストは [基本設計書](../templates/basic-design-document.ja.md)、[アーキテクチャ決定記録](../templates/architecture-decision-record.ja.md)、[画面仕様書](../templates/screen-specification.ja.md)、[インターフェース仕様書](../templates/interface-specification.ja.md)、[データモデル定義書](../templates/data-model.ja.md)、[ネットワーク設計書](../templates/network-design.ja.md) のレビューに用いる。[レビュープロセス](../../../docs/review-process.ja.md) に従って実施する。
 
 - **優先度:** `Must` = ゲート通過に必須、`Should` = 強く推奨。
 - **結果:** `OK` / `NG` / `N/A`（`N/A` の場合は備考に理由を記載する）。
@@ -86,6 +86,18 @@
 | BD-38 | 図が本文や表と一致している（古い図が残っていない）。 | Should | | |
 | BD-39 | 未決事項に担当者と期限があり、詳細設計を阻害するものがない。 | Must | | |
 | BD-40 | 本設計から外部結合テストとシステムテストの計画に着手できる（検証可能な設計である）。 | Should | | |
+
+## 9. ネットワーク設計
+
+| ID | チェック項目 | 優先度 | 結果 | 備考 |
+|---|---|---|---|---|
+| BD-41 | ネットワーク図にすべての拠点、機器またはクラウドのノード、外部接続が示され、リポジトリで管理するテキストの元データから描画されている。 | Must | | |
+| BD-42 | サブネットが互いに、また接続先のネットワークと重複せず、想定する増加に対応できる余裕がある。 | Must | | |
+| BD-43 | 許可する通信フローのすべてに送信元、宛先、プロトコル、ポート、目的が定義され、それ以外の通信は拒否される。 | Must | | |
+| BD-44 | インターフェース一覧のすべての外部インターフェースに、対応する通信フローがある。 | Must | | |
+| BD-45 | 回線と機器それぞれの故障時の影響が分析され、許容する単一障害点には理由と承認者がある。 | Must | | |
+| BD-46 | 帯域が、非機能要件から導いたピーク需要を満たす。 | Should | | |
+| BD-47 | 公開または共有のリポジトリにある図に、実際のグローバルアドレス、認証情報、機密の機器情報が含まれていない。 | Must | | |
 
 ## レビュー記録
 

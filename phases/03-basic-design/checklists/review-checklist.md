@@ -2,7 +2,7 @@
 
 [English](review-checklist.md) | [日本語](review-checklist.ja.md)
 
-Use this checklist to review the [basic design document](../templates/basic-design-document.md), [architecture decision records](../templates/architecture-decision-record.md), [screen specification](../templates/screen-specification.md), [interface specification](../templates/interface-specification.md), and [data model](../templates/data-model.md). Follow the [review process](../../../docs/review-process.md).
+Use this checklist to review the [basic design document](../templates/basic-design-document.md), [architecture decision records](../templates/architecture-decision-record.md), [screen specification](../templates/screen-specification.md), [interface specification](../templates/interface-specification.md), [data model](../templates/data-model.md), and [network design](../templates/network-design.md). Follow the [review process](../../../docs/review-process.md).
 
 - **Priority:** `Must` = required to pass the gate; `Should` = strongly recommended.
 - **Result:** `OK` / `NG` / `N/A` (give a reason for `N/A` in Notes).
@@ -86,6 +86,18 @@ Use this checklist to review the [basic design document](../templates/basic-desi
 | BD-38 | Diagrams match the text and tables (no stale diagrams). | Should | | |
 | BD-39 | Open issues have owners and due dates; none blocks detailed design. | Must | | |
 | BD-40 | Test planning for external integration test and system test can start from this design (verifiable design). | Should | | |
+
+## 9. Network Design
+
+| ID | Check item | Priority | Result | Notes |
+|---|---|---|---|---|
+| BD-41 | Network diagrams show all sites, devices or cloud nodes, and external connections, and are rendered from a text source kept in the repository. | Must | | |
+| BD-42 | Subnets do not overlap with each other or with connected networks, and leave room for the expected growth. | Must | | |
+| BD-43 | Every allowed communication flow has a source, destination, protocol, port, and purpose; all other flows are denied. | Must | | |
+| BD-44 | Every external interface in the interface list has a matching communication flow. | Must | | |
+| BD-45 | The effect of each link and device failure is analyzed; accepted single points of failure have a reason and an approver. | Must | | |
+| BD-46 | Bandwidth covers the peak demand derived from the NFRs. | Should | | |
+| BD-47 | Diagrams in public or shared repositories contain no real public addresses, credentials, or confidential device details. | Must | | |
 
 ## Review Record
 

@@ -120,7 +120,7 @@ Possible gate outcomes:
 | Risk register, issue log | C | U | U | U | U | U | U | U | U | U | U | U | |
 | Requirements definition, NFR | | C | R | R | | | | | R | R | R | | R |
 | Traceability matrix | | C | U | U | U | U | U | U | U | U | U | R | |
-| Basic design, ADR, screen, interface, data model | | | C | R | R | | | R | R | R | R | | R |
+| Basic design, network design, ADR, screen, interface, data model | | | C | R | R | | | R | R | R | R | | R |
 | Detailed design, API, physical DB, batch | | | | C | R | R | R | | R | | | | R |
 | Coding standards, workflow, environment | | | | | C | R | R | | | | | | |
 | Unit test plan / spec / report | | | | | | C | | | | | | | |

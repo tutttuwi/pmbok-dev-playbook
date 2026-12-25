@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ns_l3_render_quality=3 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1382.4" height="1397.76" viewBox="0 0 1382.4 1397.76">
+<defs>
+<marker id="diamond" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M5 0 L10 5 L5 10 L0 5 Z" fill="black"/></marker>
+<marker id="diamond-purple" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M5 0 L10 5 L5 10 L0 5 Z" fill="rgb(112,48,160)"/></marker>
+<style>text{font-family:Calibri, Segoe UI, Arial, sans-serif;}</style>
+</defs>
+<rect width="1382.4" height="1397.76" fill="white"/>
+<text x="26.88" y="48.0" font-size="24.0px" fill="black">[L3] All Areas  &lt;Focus on Area&gt;</text>
+<rect x="192.0" y="96.0" width="576.0" height="1205.76" rx="0" ry="0" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<rect x="384.0" y="115.2" width="192.0" height="310.08" rx="1.44" ry="1.44" fill="none" stroke="rgb(205,205,205)" stroke-width="1.33"/>
+<text x="480.0" y="120.48" font-size="13.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="hanging">Branch</text>
+<rect x="240.0" y="696.96" width="480.0" height="528.0" rx="3.6" ry="3.6" fill="none" stroke="rgb(205,205,205)" stroke-width="1.33"/>
+<text x="480.0" y="702.24" font-size="13.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="hanging">Data-Center</text>
+<rect x="432.0" y="147.84" width="96.0" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="480.0" y="182.4" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Branch-PC</text>
+<rect x="432.0" y="341.76" width="96.0" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="480.0" y="376.32" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Branch-RT</text>
+<rect x="432.0" y="535.68" width="96.0" height="69.12" rx="6.92" ry="6.92" fill="rgb(220,230,242)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="480.0" y="570.24" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Internet</text>
+<rect x="432.0" y="729.6" width="96.0" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="480.0" y="764.16" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">FW-1</text>
+<rect x="404.64" y="923.52" width="150.72" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="480.0" y="958.08" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">L3SW-1</text>
+<rect x="288.0" y="1141.44" width="96.0" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="336.0" y="1176.0" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Web-1</text>
+<rect x="432.0" y="1141.44" width="96.0" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="480.0" y="1176.0" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">App-1</text>
+<rect x="576.0" y="1141.44" width="96.0" height="69.12" rx="0.0" ry="0.0" fill="rgb(235,241,222)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="624.0" y="1176.0" font-size="10.67px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">DB-1</text>
+<rect x="459.65" y="273.31" width="69.31" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="494.3" y="279.36" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">192.168.10.0/24</text>
+<rect x="456.0" y="467.23" width="69.31" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="490.66" y="473.28" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">198.51.100.0/30</text>
+<rect x="456.0" y="661.15" width="65.66" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="488.83" y="667.2" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">203.0.113.0/29</text>
+<rect x="432.29" y="855.07" width="54.72" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="459.65" y="861.12" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">10.0.0.0/30</text>
+<rect x="315.65" y="1048.99" width="129.41" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="380.35" y="1055.04" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">10.0.10.0/24</text>
+<rect x="459.65" y="1048.99" width="58.37" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="488.83" y="1055.04" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">10.0.20.0/24</text>
+<rect x="514.94" y="1072.99" width="103.3" height="12.1" rx="1.81" ry="1.81" fill="rgb(249,249,249)" stroke="rgb(0,0,0)" stroke-width="1.0"/>
+<text x="566.59" y="1079.04" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">10.0.30.0/24</text>
+<rect x="456.0" y="213.5" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="466.94" y="216.96" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="456.0" y="407.42" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="466.94" y="410.88" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="456.0" y="338.3" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="466.94" y="341.76" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="456.0" y="532.22" width="14.59" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="463.3" y="535.68" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">po 0</text>
+<rect x="456.0" y="601.34" width="14.59" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="463.3" y="604.8" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">po 1</text>
+<rect x="456.0" y="726.14" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="466.94" y="729.6" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="456.0" y="795.26" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="466.94" y="798.72" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="428.64" y="920.06" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="439.58" y="923.52" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="428.64" y="989.18" width="18.24" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="437.76" y="992.64" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Vl 10</text>
+<rect x="470.88" y="989.18" width="18.24" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="480.0" y="992.64" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Vl 20</text>
+<rect x="513.12" y="989.18" width="18.24" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="522.24" y="992.64" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">Vl 30</text>
+<rect x="312.0" y="1137.98" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="322.94" y="1141.44" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="456.0" y="1137.98" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="466.94" y="1141.44" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="600.0" y="1137.98" width="21.89" height="6.91" rx="1.73" ry="1.73" fill="rgb(255,255,255)" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<text x="610.94" y="1141.44" font-size="5.33px" fill="rgb(0,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<text x="473.93" y="223.87" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.10</text>
+<text x="473.93" y="417.79" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.2</text>
+<text x="473.93" y="334.85" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="469.56" y="528.77" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="469.56" y="611.71" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="473.93" y="722.69" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.2</text>
+<text x="473.93" y="805.63" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="446.57" y="916.61" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.2</text>
+<text x="444.38" y="999.55" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="486.62" y="999.55" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="528.86" y="999.55" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.1</text>
+<text x="329.93" y="1134.53" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.11</text>
+<text x="473.93" y="1134.53" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.11</text>
+<text x="617.93" y="1134.53" font-size="8.0px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="central">.11</text>
+<line x1="466.94" y1="220.42" x2="466.94" y2="273.31" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="466.94" y1="338.3" x2="466.94" y2="285.41" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="466.94" y1="414.34" x2="466.94" y2="467.23" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="463.3" y1="532.22" x2="463.3" y2="479.33" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="463.3" y1="608.26" x2="463.3" y2="661.15" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="466.94" y1="726.14" x2="466.94" y2="673.25" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="466.94" y1="802.18" x2="466.94" y2="855.07" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="439.58" y1="920.06" x2="439.58" y2="867.17" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="437.76" y1="996.1" x2="437.76" y2="1048.99" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="322.94" y1="1137.98" x2="322.94" y2="1061.09" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="480.0" y1="996.1" x2="480.0" y2="1048.99" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="466.94" y1="1137.98" x2="466.94" y2="1061.09" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="522.24" y1="996.1" x2="522.24" y2="1072.99" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+<line x1="610.94" y1="1137.98" x2="610.94" y2="1085.09" stroke="rgb(0,0,0)" stroke-width="0.93" marker-end="url(#diamond)"/>
+</svg>

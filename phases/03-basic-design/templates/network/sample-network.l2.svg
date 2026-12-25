@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1829.76" height="3708.48" viewBox="0 0 1829.76 3708.48">
+<defs>
+<marker id="diamond" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M5 0 L10 5 L5 10 L0 5 Z" fill="black"/></marker>
+<style>
+  text { font-family: Calibri, Segoe UI, Arial, sans-serif; }
+  .bg { fill: white; }
+  .root { fill: white; stroke: black; stroke-width: 2.0px; }
+  .folder { fill: none; stroke: black; stroke-width: 2.0px; }
+  .folder-text { font-size: 21.33px; fill: black; text-anchor: middle; }
+</style>
+</defs>
+<rect width="1829.76" height="3708.48" class="bg"/>
+<text x="26.88" y="48.0" font-size="24.0px" fill="black">[L2] All Areas</text>
+<rect x="26.88" y="136.32" width="1776.0" height="3504.0" class="root"/>
+<rect x="387.24" y="155.52" width="1055.29" height="967.6" rx="48.38" ry="48.38" class="folder"/>
+<text x="914.88" y="169.92" class="folder-text" dominant-baseline="hanging">Branch</text>
+<rect x="46.08" y="1666.5" width="1737.6" height="1954.62" rx="86.88" ry="86.88" class="folder"/>
+<text x="914.88" y="1680.9" class="folder-text" dominant-baseline="hanging">Data-Center</text>
+<rect x="821.18" y="381.41" width="187.39" height="149.76" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="830.78" y="386.21" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">Branch-PC</text>
+<rect x="888.38" y="525.99" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="904.8" y="531.17" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="805.01" y="747.47" width="219.74" height="149.76" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="814.61" y="752.27" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">Branch-RT</text>
+<rect x="924.72" y="742.28" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="941.14" y="747.47" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="872.21" y="892.04" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="888.62" y="897.23" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="815.95" y="1319.93" width="197.86" height="149.76" rx="14.98" ry="14.98" fill="rgb(237,242,249)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="825.55" y="1324.73" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">Internet</text>
+<rect x="924.72" y="1314.74" width="21.89" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="935.66" y="1319.93" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">po 0</text>
+<rect x="883.15" y="1464.5" width="21.89" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="894.1" y="1469.69" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">po 1</text>
+<rect x="805.01" y="1921.05" width="219.74" height="149.76" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="814.61" y="1925.85" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">FW-1</text>
+<rect x="924.72" y="1915.86" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="941.14" y="1921.05" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="872.21" y="2065.62" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="888.62" y="2070.81" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="747.79" y="2315.75" width="334.18" height="248.26" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="757.39" y="2320.55" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">L3SW-1</text>
+<rect x="847.06" y="2450.15" width="48.0" height="10.37" rx="0.78" ry="0.78" fill="rgb(247,245,249)" stroke="rgb(112,48,160)" stroke-width="0.67"/>
+<text x="871.06" y="2455.34" font-size="8.0px" fill="rgb(112,48,160)" text-anchor="middle" dominant-baseline="central">Vlan10</text>
+<rect x="883.06" y="2468.3" width="48.0" height="10.37" rx="0.78" ry="0.78" fill="rgb(247,245,249)" stroke="rgb(112,48,160)" stroke-width="0.67"/>
+<text x="907.06" y="2473.48" font-size="8.0px" fill="rgb(112,48,160)" text-anchor="middle" dominant-baseline="central">Vlan20</text>
+<rect x="919.06" y="2486.44" width="48.0" height="10.37" rx="0.78" ry="0.78" fill="rgb(247,245,249)" stroke="rgb(112,48,160)" stroke-width="0.67"/>
+<text x="943.06" y="2491.62" font-size="8.0px" fill="rgb(112,48,160)" text-anchor="middle" dominant-baseline="central">Vlan30</text>
+<rect x="871.06" y="2310.57" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="887.47" y="2315.75" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="913.49" y="2377.77" width="27.36" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="927.17" y="2382.95" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">Vl 10</text>
+<rect x="950.45" y="2377.77" width="27.36" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="964.13" y="2382.95" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">Vl 20</text>
+<rect x="987.41" y="2377.77" width="27.36" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="1001.09" y="2382.95" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">Vl 30</text>
+<rect x="814.99" y="2558.82" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="831.41" y="2564.01" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/2</text>
+<rect x="867.02" y="2558.82" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="883.44" y="2564.01" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/3</text>
+<line x1="927.17" y1="2388.14" x2="890.26" y2="2450.15" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="964.13" y1="2388.14" x2="926.26" y2="2468.3" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="831.41" y1="2558.82" x2="851.86" y2="2460.52" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="831.41" y1="2558.82" x2="887.86" y2="2478.66" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="1001.09" y1="2388.14" x2="962.26" y2="2486.44" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="883.44" y1="2558.82" x2="923.86" y2="2496.81" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<rect x="340.85" y="2808.95" width="286.46" height="162.91" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="350.45" y="2813.75" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">L2SW-1</text>
+<rect x="476.11" y="2876.15" width="48.0" height="10.37" rx="0.78" ry="0.78" fill="rgb(247,245,249)" stroke="rgb(112,48,160)" stroke-width="0.67"/>
+<text x="500.11" y="2881.34" font-size="8.0px" fill="rgb(112,48,160)" text-anchor="middle" dominant-baseline="central">Vlan10</text>
+<rect x="512.11" y="2894.3" width="48.0" height="10.37" rx="0.78" ry="0.78" fill="rgb(247,245,249)" stroke="rgb(112,48,160)" stroke-width="0.67"/>
+<text x="536.11" y="2899.48" font-size="8.0px" fill="rgb(112,48,160)" text-anchor="middle" dominant-baseline="central">Vlan20</text>
+<rect x="500.11" y="2803.77" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="516.53" y="2808.95" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="408.05" y="2966.68" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="424.46" y="2971.87" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/2</text>
+<rect x="460.08" y="2966.68" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="476.5" y="2971.87" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/3</text>
+<line x1="516.53" y1="2814.14" x2="519.31" y2="2876.15" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="516.53" y1="2814.14" x2="555.31" y2="2894.3" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="424.46" y1="2966.68" x2="480.91" y2="2886.52" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="476.5" y1="2966.68" x2="516.91" y2="2904.67" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<rect x="1245.65" y="2808.95" width="243.26" height="159.17" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="1255.25" y="2813.75" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">L2SW-2</text>
+<rect x="1364.88" y="2876.15" width="48.0" height="10.37" rx="0.78" ry="0.78" fill="rgb(247,245,249)" stroke="rgb(112,48,160)" stroke-width="0.67"/>
+<text x="1388.88" y="2881.34" font-size="8.0px" fill="rgb(112,48,160)" text-anchor="middle" dominant-baseline="central">Vlan30</text>
+<rect x="1388.88" y="2803.77" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="1405.3" y="2808.95" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/1</text>
+<rect x="1312.85" y="2962.94" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(0,112,192)" stroke-width="0.67"/>
+<text x="1329.26" y="2968.12" font-size="8.0px" fill="rgb(0,112,192)" text-anchor="middle" dominant-baseline="central">GE 0/2</text>
+<line x1="1405.3" y1="2814.14" x2="1408.08" y2="2876.15" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<line x1="1329.26" y1="2962.94" x2="1369.68" y2="2886.52" stroke="rgb(0,112,192)" stroke-width="1.0"/>
+<rect x="359.5" y="3216.81" width="167.71" height="149.76" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="369.1" y="3221.61" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">Web-1</text>
+<rect x="427.18" y="3211.63" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="443.59" y="3216.81" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="831.02" y="3216.81" width="167.71" height="149.76" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="840.62" y="3221.61" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">App-1</text>
+<rect x="898.7" y="3211.63" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="915.12" y="3216.81" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<rect x="1302.55" y="3216.81" width="167.71" height="149.76" rx="0" ry="0" fill="rgb(250,251,247)" stroke="rgb(0,0,0)" stroke-width="1.33"/>
+<text x="1312.15" y="3221.61" font-size="21.33px" fill="rgb(0,0,0)" text-anchor="start" dominant-baseline="hanging">DB-1</text>
+<rect x="1370.23" y="3211.63" width="32.83" height="10.37" rx="2.59" ry="2.59" fill="rgb(255,255,255)" stroke="rgb(192,0,0)" stroke-width="0.67"/>
+<text x="1386.65" y="3216.81" font-size="8.0px" fill="rgb(192,0,0)" text-anchor="middle" dominant-baseline="central">GE 0/0</text>
+<line x1="904.8" y1="536.36" x2="941.14" y2="742.28" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="888.62" y1="902.41" x2="935.66" y2="1314.74" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="941.14" y1="1915.86" x2="894.1" y2="1474.87" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="888.62" y1="2075.99" x2="887.47" y2="2310.57" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="516.53" y1="2803.77" x2="831.41" y2="2569.19" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="424.46" y1="2977.05" x2="443.59" y2="3211.63" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="1405.3" y1="2803.77" x2="883.44" y2="2569.19" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="915.12" y1="3211.63" x2="476.5" y2="2977.05" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+<line x1="1386.65" y1="3211.63" x2="1329.26" y2="2973.31" stroke="rgb(0,0,0)" stroke-width="0.67"/>
+</svg>

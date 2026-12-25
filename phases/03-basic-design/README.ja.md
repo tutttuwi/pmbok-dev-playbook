@@ -59,10 +59,12 @@ flowchart TD
     D --> F["外部インターフェースの設計"]
     D --> G["論理データモデルの設計"]
     D --> H["バッチ・帳票・通知の設計"]
+    D --> N["ネットワークの設計"]
     E --> I["基本設計書"]
     F --> I
     G --> I
     H --> I
+    N --> I
     I --> J["セキュリティ・運用・移行方式の設計"]
     J --> K["トレーサビリティマトリクスの更新"]
     K --> L{"設計レビューとゲート"}
@@ -79,8 +81,9 @@ flowchart TD
 | 5 | インターフェース設計 | 各外部インターフェースについて、接続先責任者と [インターフェース仕様書](templates/interface-specification.ja.md) で合意する。 |
 | 6 | 論理データモデル | エンティティ、属性、関連、コード値を [データモデル定義書](templates/data-model.ja.md) でモデル化する。 |
 | 7 | 共通方式設計 | 認証・認可、ログ、エラー処理、監視、バックアップ、移行方式を [基本設計書](templates/basic-design-document.ja.md) で定義する。 |
-| 8 | トレーサビリティ | 基本設計の参照（SCR、IF、ENT、ADR）を [要件トレーサビリティマトリクス](../02-requirements/templates/requirements-traceability-matrix.ja.md) に追記する。 |
-| 9 | テスト計画 | 設計に基づき、外部結合テスト計画とシステムテスト計画に着手する。 |
+| 8 | ネットワーク設計 | ネットワーク図を作成し、サブネットの割り当てと許可する通信フローを [ネットワーク設計書](templates/network-design.ja.md) にまとめる。 |
+| 9 | トレーサビリティ | 基本設計の参照（SCR、IF、ENT、ADR）を [要件トレーサビリティマトリクス](../02-requirements/templates/requirements-traceability-matrix.ja.md) に追記する。 |
+| 10 | テスト計画 | 設計に基づき、外部結合テスト計画とシステムテスト計画に着手する。 |
 
 ## 6. 成果物
 
@@ -91,6 +94,7 @@ flowchart TD
 | 画面仕様書 | [screen-specification.ja.md](templates/screen-specification.ja.md) | 業務オーナー |
 | インターフェース仕様書 | [interface-specification.ja.md](templates/interface-specification.ja.md) | アーキテクト、接続先システム責任者 |
 | 論理データモデル | [data-model.ja.md](templates/data-model.ja.md) | アーキテクト |
+| ネットワーク設計書 | [network-design.ja.md](templates/network-design.ja.md) | アーキテクト、運用、セキュリティ |
 | 更新版トレーサビリティマトリクス | [requirements-traceability-matrix.ja.md](../02-requirements/templates/requirements-traceability-matrix.ja.md) | PM |
 | レビューチェックリスト記録 | [review-checklist.ja.md](checklists/review-checklist.ja.md) | PMO / QA |
 
@@ -102,6 +106,7 @@ flowchart TD
 | 画面設計 | I | I | A | R | C | C | I | I |
 | 外部インターフェース設計 | I | I | C | A/R | C | C | C | C |
 | 論理データモデル | I | I | C | A/R | C | I | I | C |
+| ネットワーク設計 | I | I | I | A/R | I | I | C | C |
 | セキュリティ設計 | I | I | I | R | C | I | C | A |
 | 運用・移行方式 | C | I | C | R | I | I | A | C |
 | 設計レビューと承認 | A | R | R | R | C | C | C | C |
@@ -147,6 +152,7 @@ flowchart TD
 | アジャイル / 反復型 | アーキテクチャの基盤（ランウェイ）と主要 ADR を先に定め、画面とインターフェースはイテレーションごとに必要なタイミングで設計し、文書を継続的に更新する。 |
 | パッケージ / SaaS | 設定設計、アドオン設計、インターフェース設計に集中する。アーキテクチャは大部分が所与となる。 |
 | 小規模システム | 基本設計と詳細設計を 1 つの設計書に統合する。重要な判断については ADR を残す。 |
+| 既存ネットワークを変更しない場合 | ネットワーク設計書は、通信フローと可用性の章だけを残す。 |
 | 外部システムが多い | インターフェースごとに仕様書を作成し、専用のインターフェースレビュー会議を設ける。 |
 
 一般的なルールは [テーラリングガイド](../../docs/tailoring.ja.md) を参照してください。

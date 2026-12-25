@@ -59,10 +59,12 @@ flowchart TD
     D --> F["Design external interfaces"]
     D --> G["Design logical data model"]
     D --> H["Design batch, reports, notifications"]
+    D --> N["Design network"]
     E --> I["Basic design document"]
     F --> I
     G --> I
     H --> I
+    N --> I
     I --> J["Design security, operations, migration approach"]
     J --> K["Update traceability matrix"]
     K --> L{"Design review and gate"}
@@ -79,8 +81,9 @@ flowchart TD
 | 5 | Interface design | Agree on each external interface with the counterpart owner in the [interface specification](templates/interface-specification.md). |
 | 6 | Logical data model | Model entities, attributes, relationships, and code values in the [data model](templates/data-model.md). |
 | 7 | Cross-cutting design | Define authentication/authorization, logging, error handling, monitoring, backup, and migration approach in the [basic design document](templates/basic-design-document.md). |
-| 8 | Traceability | Add basic design references (SCR, IF, ENT, ADR) to the [traceability matrix](../02-requirements/templates/requirements-traceability-matrix.md). |
-| 9 | Test planning | Start the external integration test plan and the system test plan based on the design. |
+| 8 | Network design | Draw the network diagrams, assign subnets, and list allowed communication flows in the [network design](templates/network-design.md). |
+| 9 | Traceability | Add basic design references (SCR, IF, ENT, ADR) to the [traceability matrix](../02-requirements/templates/requirements-traceability-matrix.md). |
+| 10 | Test planning | Start the external integration test plan and the system test plan based on the design. |
 
 ## 6. Deliverables
 
@@ -91,6 +94,7 @@ flowchart TD
 | Screen specification | [screen-specification.md](templates/screen-specification.md) | Business owner |
 | Interface specification | [interface-specification.md](templates/interface-specification.md) | Architect, counterpart system owner |
 | Logical data model | [data-model.md](templates/data-model.md) | Architect |
+| Network design | [network-design.md](templates/network-design.md) | Architect, Ops, Security |
 | Updated traceability matrix | [requirements-traceability-matrix.md](../02-requirements/templates/requirements-traceability-matrix.md) | PM |
 | Review checklist record | [review-checklist.md](checklists/review-checklist.md) | PMO/QA |
 
@@ -102,6 +106,7 @@ flowchart TD
 | Screen design | I | I | A | R | C | C | I | I |
 | External interface design | I | I | C | A/R | C | C | C | C |
 | Logical data model | I | I | C | A/R | C | I | I | C |
+| Network design | I | I | I | A/R | I | I | C | C |
 | Security design | I | I | I | R | C | I | C | A |
 | Operations and migration approach | C | I | C | R | I | I | A | C |
 | Design review and approval | A | R | R | R | C | C | C | C |
@@ -147,6 +152,7 @@ Exit criteria:
 | Agile / iterative | Define the architecture runway and key ADRs up front; design screens and interfaces per iteration just in time, keeping the documents living. |
 | Package / SaaS | Focus on configuration design, add-on design, and interface design; the architecture is mostly given. |
 | Small system | Merge basic and detailed design into one design document; keep ADRs for significant decisions. |
+| Existing network, no changes | Keep only the communication flows and availability sections of the network design. |
 | Many external systems | Create one interface specification per interface and hold a dedicated interface review board. |
 
 See [tailoring guide](../../docs/tailoring.md) for general rules.

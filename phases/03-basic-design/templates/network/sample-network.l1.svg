@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="764.16" height="1577.28" viewBox="0 0 764.16 1577.28">
+<defs>
+<style>
+  .bg { fill: white; }
+  .root { fill: white; stroke: black; stroke-width: 2.0px; }
+  .folder { fill: none; stroke: black; stroke-width: 2.0px; }
+  .device { stroke: black; stroke-width: 1.33px; }
+  .device-air { fill: white; stroke: white; stroke-width: 1.33px; }
+  .line { stroke: black; stroke-width: 0.67px; fill: none; }
+  .channel { fill: none; stroke: black; stroke-width: 0.4px; }
+  .tag { fill: white; stroke: black; stroke-width: 0.13px; }
+  .bullet { fill: black; stroke: none; }
+  .segment-line { stroke: black; stroke-width: 1.07px; fill: none; }
+  text { font-family: Calibri, Segoe UI, Arial, sans-serif; }
+  .title-text { font-size: 24.0px; fill: black; }
+  .folder-text { font-size: 13.33px; fill: black; text-anchor: middle; }
+  .device-text { font-size: 8.0px; fill: black; text-anchor: middle; dominant-baseline: central; }
+  .tag-text { font-size: 8.0px; fill: black; text-anchor: middle; dominant-baseline: central; }
+  .segment-text { font-size: 10.67px; fill: black; text-anchor: end; dominant-baseline: auto; }
+</style>
+</defs>
+<rect width="764.16" height="1577.28" class="bg"/>
+<text x="26.88" y="48.0" class="title-text">[L1] All Areas</text>
+<rect x="26.88" y="136.32" width="614.4" height="1276.8" class="root"/>
+<rect x="240.36" y="155.52" width="187.44" height="368.34" rx="9.37" ry="9.37" class="folder"/>
+<text x="334.08" y="169.92" class="folder-text" dominant-baseline="hanging">Branch</text>
+<rect x="46.08" y="784.25" width="576.0" height="609.67" rx="28.8" ry="28.8" class="folder"/>
+<text x="334.08" y="798.65" class="folder-text" dominant-baseline="hanging">Data-Center</text>
+<rect x="304.66" y="268.7" width="58.85" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="334.09" y="278.3" class="device-text">Branch-PC</text>
+<rect x="304.66" y="391.48" width="58.85" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="334.09" y="401.08" class="device-text">Branch-RT</text>
+<rect x="302.59" y="639.66" width="62.98" height="28.8" rx="6.72" ry="6.72" fill="rgb(220,230,242)" class="device"/>
+<text x="334.08" y="654.06" class="device-text">Internet</text>
+<rect x="161.28" y="890.82" width="48.0" height="28.8" rx="0.0" ry="0.0" class="device-air"/>
+<rect x="314.88" y="890.82" width="38.4" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="334.08" y="900.42" class="device-text">FW-1</text>
+<rect x="458.88" y="890.82" width="48.0" height="28.8" rx="0.0" ry="0.0" class="device-air"/>
+<rect x="160.27" y="1016.6" width="48.0" height="28.8" rx="0.0" ry="0.0" class="device-air"/>
+<rect x="312.86" y="1016.6" width="42.43" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="334.07" y="1026.2" class="device-text">L3SW-1</text>
+<rect x="459.89" y="1016.6" width="48.0" height="28.8" rx="0.0" ry="0.0" class="device-air"/>
+<rect x="161.66" y="1142.37" width="42.43" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="182.88" y="1151.97" class="device-text">L2SW-1</text>
+<rect x="310.08" y="1142.37" width="48.0" height="28.8" rx="0.0" ry="0.0" class="device-air"/>
+<rect x="464.06" y="1142.37" width="42.43" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="485.27" y="1151.97" class="device-text">L2SW-2</text>
+<rect x="166.08" y="1268.15" width="38.4" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="185.28" y="1277.75" class="device-text">Web-1</text>
+<rect x="314.88" y="1268.15" width="38.4" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="334.08" y="1277.75" class="device-text">App-1</text>
+<rect x="463.68" y="1268.15" width="38.4" height="19.2" rx="0.0" ry="0.0" fill="rgb(235,241,222)" class="device"/>
+<text x="482.88" y="1277.75" class="device-text">DB-1</text>
+<line x1="334.08" y1="287.9" x2="334.08" y2="391.48" class="line"/>
+<rect x="321.12" y="295.39" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 299.42)"/>
+<text x="334.08" y="299.42" class="tag-text" transform="rotate(90.0 334.08 299.42)">GE 0/0</text>
+<rect x="321.12" y="375.93" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 379.96)"/>
+<text x="334.08" y="379.96" class="tag-text" transform="rotate(90.0 334.08 379.96)">GE 0/1</text>
+<line x1="334.08" y1="410.68" x2="334.08" y2="639.66" class="line"/>
+<rect x="321.12" y="418.17" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 422.2)"/>
+<text x="334.08" y="422.2" class="tag-text" transform="rotate(90.0 334.08 422.2)">GE 0/0</text>
+<rect x="325.44" y="627.94" width="17.28" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 631.98)"/>
+<text x="334.08" y="631.98" class="tag-text" transform="rotate(90.0 334.08 631.98)">po 0</text>
+<line x1="334.08" y1="890.82" x2="334.08" y2="668.46" class="line"/>
+<rect x="321.12" y="875.27" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 879.3)"/>
+<text x="334.08" y="879.3" class="tag-text" transform="rotate(90.0 334.08 879.3)">GE 0/0</text>
+<rect x="325.44" y="672.1" width="17.28" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 676.14)"/>
+<text x="334.08" y="676.14" class="tag-text" transform="rotate(90.0 334.08 676.14)">po 1</text>
+<line x1="334.08" y1="910.02" x2="334.08" y2="1016.6" class="line"/>
+<rect x="321.12" y="917.51" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 921.54)"/>
+<text x="334.08" y="921.54" class="tag-text" transform="rotate(90.0 334.08 921.54)">GE 0/1</text>
+<rect x="321.12" y="1001.04" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(90.0 334.08 1005.08)"/>
+<text x="334.08" y="1005.08" class="tag-text" transform="rotate(90.0 334.08 1005.08)">GE 0/1</text>
+<line x1="182.88" y1="1142.37" x2="324.48" y2="1035.8" class="line"/>
+<rect x="179.12" y="1131.41" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(-36.97 192.08 1135.44)"/>
+<text x="192.08" y="1135.44" class="tag-text" transform="rotate(-36.97 192.08 1135.44)">GE 0/1</text>
+<rect x="302.32" y="1038.69" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(-36.97 315.28 1042.72)"/>
+<text x="315.28" y="1042.72" class="tag-text" transform="rotate(-36.97 315.28 1042.72)">GE 0/2</text>
+<line x1="173.28" y1="1161.57" x2="185.28" y2="1268.15" class="line"/>
+<rect x="161.61" y="1168.99" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(83.58 174.57 1173.02)"/>
+<text x="174.57" y="1173.02" class="tag-text" transform="rotate(83.58 174.57 1173.02)">GE 0/2</text>
+<rect x="171.03" y="1252.67" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(83.58 183.99 1256.7)"/>
+<text x="183.99" y="1256.7" class="tag-text" transform="rotate(83.58 183.99 1256.7)">GE 0/0</text>
+<line x1="485.28" y1="1142.37" x2="343.68" y2="1035.8" class="line"/>
+<rect x="463.12" y="1131.41" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(36.97 476.08 1135.44)"/>
+<text x="476.08" y="1135.44" class="tag-text" transform="rotate(36.97 476.08 1135.44)">GE 0/1</text>
+<rect x="339.92" y="1038.69" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(36.97 352.88 1042.72)"/>
+<text x="352.88" y="1042.72" class="tag-text" transform="rotate(36.97 352.88 1042.72)">GE 0/3</text>
+<line x1="334.08" y1="1268.15" x2="192.48" y2="1161.57" class="line"/>
+<rect x="311.92" y="1257.19" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(36.97 324.88 1261.22)"/>
+<text x="324.88" y="1261.22" class="tag-text" transform="rotate(36.97 324.88 1261.22)">GE 0/0</text>
+<rect x="188.72" y="1164.47" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(36.97 201.68 1168.5)"/>
+<text x="201.68" y="1168.5" class="tag-text" transform="rotate(36.97 201.68 1168.5)">GE 0/3</text>
+<line x1="482.88" y1="1268.15" x2="485.28" y2="1161.57" class="line"/>
+<rect x="470.18" y="1252.6" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(-88.71 483.14 1256.63)"/>
+<text x="483.14" y="1256.63" class="tag-text" transform="rotate(-88.71 483.14 1256.63)">GE 0/0</text>
+<rect x="472.06" y="1169.06" width="25.92" height="8.06" rx="3.99" ry="3.99" class="tag" transform="rotate(-88.71 485.02 1173.09)"/>
+<text x="485.02" y="1173.09" class="tag-text" transform="rotate(-88.71 485.02 1173.09)">GE 0/2</text>
+</svg>
