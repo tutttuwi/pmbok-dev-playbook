@@ -99,7 +99,7 @@ function findDuplicates(checklists) {
 export function checkChecklists(files, prefixes) {
   const checklists = files.map(({ name, en, ja }) => ({ name, en: scan(en), ja: scan(ja) }));
   const strayRows = (name, language, { strays }) =>
-    strays.map((line) => `TABLE     ${name}:${line} (${language}) has an item row that is not part of a table`);
+    strays.map((line) => `TABLE     ${name}:${line} (${language}) has a row that starts with an item ID outside the ID tables`);
   return [
     ...checklists.flatMap(({ name, en, ja }) => [
       ...strayRows(name, "English", en),
