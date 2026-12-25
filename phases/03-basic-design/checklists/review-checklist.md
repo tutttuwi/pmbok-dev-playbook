@@ -82,7 +82,7 @@ Use this checklist to review the [basic design document](../templates/basic-desi
 
 | ID | Check item | Priority | Result | Notes |
 |---|---|---|---|---|
-| BD-37 | IDs and names are consistent across basic design document, screen, interface, and data model documents. | Must | | |
+| BD-37 | IDs and names are consistent across basic design document, screen, interface, data model, and network design documents. | Must | | |
 | BD-38 | Diagrams match the text and tables (no stale diagrams). | Should | | |
 | BD-39 | Open issues have owners and due dates; none blocks detailed design. | Must | | |
 | BD-40 | Test planning for external integration test and system test can start from this design (verifiable design). | Should | | |

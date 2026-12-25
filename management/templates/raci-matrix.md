@@ -61,6 +61,7 @@ Role abbreviations: **SP** Sponsor, **PM** Project Manager, **QA** PMO / QA, **B
 | 03 | Screen specification | | I | | C | A | R | I | | |
 | 03 | Interface specification | | I | | | A | R | C | C | C |
 | 03 | Data model | | I | | C | A | R | | C | C |
+| 03 | Network design | | I | I | I | A/R | I | I | C | C |
 | 04 | Detailed design document | | I | C | | A | R | I | | |
 | 04 | API specification | | I | | | A | R | C | | C |
 | 04 | Physical database design | | I | | | A | R | | C | C |

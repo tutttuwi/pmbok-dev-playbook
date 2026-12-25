@@ -94,7 +94,7 @@ flowchart LR
 
 ## 6. Plan for the Next Phase
 
-- Key objectives and deliverables: Basic design from 2027-03-29 to 2027-06-18 — basic design document, screen specification, interface specification (IF-001 to IF-005), data model, ADRs, test strategy; sprint 0 for CI and environments in June.
+- Key objectives and deliverables: Basic design from 2027-03-29 to 2027-06-18 — basic design document, screen specification, interface specification (IF-001 to IF-005), data model, network design, ADRs, test strategy; sprint 0 for CI and environments in June.
 - Resource changes: Mirai Systems team grows from 4 to 9 people on 2027-04-12; ERP team assigns one interface engineer at 50%.
 - Updated baselines requested for approval: scope baseline (AOMS-REQ-001 v1.0, AOMS-REQ-002 v1.0); schedule baseline v1.1 (gates G2–G6 unchanged); cost baseline JPY 162M plus JPY 18M contingency.
 
