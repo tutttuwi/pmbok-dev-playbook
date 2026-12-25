@@ -10,7 +10,7 @@ PMBOK® ガイドに沿ってソフトウェア開発プロジェクトを進め
 
 **Web サイトとして読む: <https://tutttuwi.github.io/pmbok-dev-playbook/ja/>**（日本語 / English）
 
-すべて Markdown、[Mermaid](https://mermaid.js.org/)、[Marp](https://marp.app/) で記述しています。Excel・Word・PowerPoint などのバイナリファイルは使わないため、差分確認やプルリクエストでのレビューができ、ソースコードと同じようにバージョン管理できます。
+すべて Markdown、[Mermaid](https://mermaid.js.org/)、[Marp](https://marp.app/) で記述しています。ネットワーク図は、テキストの元データから [Cisco Network Sketcher](https://github.com/cisco-open/network-sketcher) で SVG に描画しています。Excel・Word・PowerPoint などのバイナリファイルは使わないため、差分確認やプルリクエストでのレビューができ、ソースコードと同じようにバージョン管理できます。
 
 ## ライフサイクル全体像
 
@@ -43,7 +43,7 @@ V字モデル、フェーズゲート、成果物マトリクスは [ライフ�
 |---|---|---|---|---|
 | 01 | 企画・構想 | [ガイド](phases/01-concept/README.ja.md) | [企画書](phases/01-concept/templates/concept-proposal.ja.md)、[ビジネスケース](phases/01-concept/templates/business-case.ja.md)、[プロジェクト憲章](phases/01-concept/templates/project-charter.ja.md) | [観点リスト](phases/01-concept/checklists/review-checklist.ja.md) |
 | 02 | 要求分析・要件定義 | [ガイド](phases/02-requirements/README.ja.md) | [要件定義書](phases/02-requirements/templates/requirements-definition.ja.md)、[非機能要件定義書](phases/02-requirements/templates/non-functional-requirements.ja.md)、[ユースケース記述](phases/02-requirements/templates/use-case-specification.ja.md)、[要件トレーサビリティマトリクス](phases/02-requirements/templates/requirements-traceability-matrix.ja.md) | [観点リスト](phases/02-requirements/checklists/review-checklist.ja.md) |
-| 03 | 基本設計 | [ガイド](phases/03-basic-design/README.ja.md) | [基本設計書](phases/03-basic-design/templates/basic-design-document.ja.md)、[ADR](phases/03-basic-design/templates/architecture-decision-record.ja.md)、[画面設計書](phases/03-basic-design/templates/screen-specification.ja.md)、[インターフェース設計書](phases/03-basic-design/templates/interface-specification.ja.md)、[データモデル](phases/03-basic-design/templates/data-model.ja.md) | [観点リスト](phases/03-basic-design/checklists/review-checklist.ja.md) |
+| 03 | 基本設計 | [ガイド](phases/03-basic-design/README.ja.md) | [基本設計書](phases/03-basic-design/templates/basic-design-document.ja.md)、[ADR](phases/03-basic-design/templates/architecture-decision-record.ja.md)、[画面設計書](phases/03-basic-design/templates/screen-specification.ja.md)、[インターフェース設計書](phases/03-basic-design/templates/interface-specification.ja.md)、[データモデル](phases/03-basic-design/templates/data-model.ja.md)、[ネットワーク設計書](phases/03-basic-design/templates/network-design.ja.md) | [観点リスト](phases/03-basic-design/checklists/review-checklist.ja.md) |
 | 04 | 詳細設計 | [ガイド](phases/04-detailed-design/README.ja.md) | [詳細設計書](phases/04-detailed-design/templates/detailed-design-document.ja.md)、[API 仕様書](phases/04-detailed-design/templates/api-specification.ja.md)、[物理 DB 設計書](phases/04-detailed-design/templates/physical-database-design.ja.md)、[バッチ設計書](phases/04-detailed-design/templates/batch-job-design.ja.md) | [観点リスト](phases/04-detailed-design/checklists/review-checklist.ja.md) |
 | 05 | 実装・開発 | [ガイド](phases/05-implementation/README.ja.md) | [コーディング規約](phases/05-implementation/templates/coding-standards.ja.md)、[開発ワークフロー](phases/05-implementation/templates/development-workflow.ja.md)、[環境構築手順書](phases/05-implementation/templates/environment-setup.ja.md) | [観点リスト](phases/05-implementation/checklists/review-checklist.ja.md) |
 | 06 | 単体テスト | [ガイド](phases/06-unit-test/README.ja.md) | [計画書](phases/06-unit-test/templates/unit-test-plan.ja.md)、[仕様書](phases/06-unit-test/templates/unit-test-specification.ja.md)、[成績書](phases/06-unit-test/templates/unit-test-report.ja.md) | [観点リスト](phases/06-unit-test/checklists/review-checklist.ja.md) |
@@ -65,7 +65,7 @@ V字モデル、フェーズゲート、成果物マトリクスは [ライフ�
 
 ## 記入例
 
-[AOMS の記入例](examples/aoms/README.ja.md) では、ERP と連携する B2B 受発注システムという架空のプロジェクトについて、プロジェクト憲章から本番稼働後の障害ポストモーテムまで 19 文書を記入しています。[記入例の一覧](examples/README.ja.md) も参照してください。
+[AOMS の記入例](examples/aoms/README.ja.md) では、ERP と連携する B2B 受発注システムという架空のプロジェクトについて、プロジェクト憲章から本番稼働後の障害ポストモーテムまで 20 文書を記入しています。[記入例の一覧](examples/README.ja.md) も参照してください。
 
 ## 参照ドキュメント
 

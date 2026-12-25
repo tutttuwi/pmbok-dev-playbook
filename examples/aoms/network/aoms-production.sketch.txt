@@ -1,0 +1,24 @@
+# AOMS production network (fictional example; Cisco Network Sketcher commands).
+# Source of the diagrams in 03-network-design.md. Render with scripts/render_network_diagrams.py.
+# Cloud nodes are logical: links and ports show connectivity, not cables.
+# layers: l1 l3
+
+# 1. Areas
+add area_location "[['Customer-Site','External-Services'],['Internet_wp_'],['AOMS-Cloud','Private-WAN_wp_','Aozora-HQ']]"
+
+# 2. Devices
+add device_location "['Customer-Site',[['Customer-PC'],['Customer-RT']]]"
+add device_location "['External-Services',[['Carrier-API','Mail-API','Company-SSO']]]"
+add device_location "['AOMS-Cloud',[['Edge-WAF-LB','NAT-GW','Private-GW'],['','VPC-Router',''],['App-a','','App-c'],['Data-a','','Data-c']]]"
+add device_location "['Aozora-HQ',[['HQ-FW',''],['HQ-L3SW',''],['ERP','Staff-PC']]]"
+
+# 3. Connections
+add l1_link_bulk "[['Customer-PC','Customer-RT','GigabitEthernet 0/0','GigabitEthernet 0/1'],['Customer-RT','Internet','GigabitEthernet 0/0','port 0'],['Carrier-API','Internet','GigabitEthernet 0/0','port 1'],['Mail-API','Internet','GigabitEthernet 0/0','port 2'],['Company-SSO','Internet','GigabitEthernet 0/0','port 3']]"
+add l1_link_bulk "[['Internet','Edge-WAF-LB','port 4','GigabitEthernet 0/0'],['Internet','NAT-GW','port 5','GigabitEthernet 0/0'],['Internet','HQ-FW','port 6','GigabitEthernet 0/0'],['Private-WAN','Private-GW','port 0','GigabitEthernet 0/0'],['Private-WAN','HQ-FW','port 1','GigabitEthernet 0/1']]"
+add l1_link_bulk "[['Edge-WAF-LB','VPC-Router','GigabitEthernet 0/1','GigabitEthernet 0/0'],['NAT-GW','VPC-Router','GigabitEthernet 0/1','GigabitEthernet 0/1'],['Private-GW','VPC-Router','GigabitEthernet 0/1','GigabitEthernet 0/2'],['VPC-Router','App-a','GigabitEthernet 0/3','GigabitEthernet 0/0'],['VPC-Router','Data-a','GigabitEthernet 0/4','GigabitEthernet 0/0'],['VPC-Router','Data-c','GigabitEthernet 0/5','GigabitEthernet 0/0'],['VPC-Router','App-c','GigabitEthernet 0/6','GigabitEthernet 0/0']]"
+add l1_link_bulk "[['HQ-FW','HQ-L3SW','GigabitEthernet 0/2','GigabitEthernet 0/0'],['HQ-L3SW','ERP','GigabitEthernet 0/1','GigabitEthernet 0/0'],['HQ-L3SW','Staff-PC','GigabitEthernet 0/2','GigabitEthernet 0/0']]"
+
+# 4. IP addresses
+add ip_address_bulk "[['Edge-WAF-LB','GigabitEthernet 0/0',['203.0.113.10/29']],['NAT-GW','GigabitEthernet 0/0',['203.0.113.18/29']],['Edge-WAF-LB','GigabitEthernet 0/1',['10.20.0.10/24']],['VPC-Router','GigabitEthernet 0/0',['10.20.0.1/24']],['NAT-GW','GigabitEthernet 0/1',['10.20.1.10/24']],['VPC-Router','GigabitEthernet 0/1',['10.20.1.1/24']],['Private-GW','GigabitEthernet 0/1',['10.20.2.10/24']],['VPC-Router','GigabitEthernet 0/2',['10.20.2.1/24']]]"
+add ip_address_bulk "[['VPC-Router','GigabitEthernet 0/3',['10.20.10.1/24']],['App-a','GigabitEthernet 0/0',['10.20.10.10/24']],['VPC-Router','GigabitEthernet 0/6',['10.20.11.1/24']],['App-c','GigabitEthernet 0/0',['10.20.11.10/24']],['VPC-Router','GigabitEthernet 0/4',['10.20.20.1/24']],['Data-a','GigabitEthernet 0/0',['10.20.20.10/24']],['VPC-Router','GigabitEthernet 0/5',['10.20.21.1/24']],['Data-c','GigabitEthernet 0/0',['10.20.21.10/24']]]"
+add ip_address_bulk "[['Private-GW','GigabitEthernet 0/0',['172.16.0.2/30']],['Private-WAN','port 0',['172.16.0.1/30']],['Private-WAN','port 1',['172.16.0.5/30']],['HQ-FW','GigabitEthernet 0/1',['172.16.0.6/30']],['HQ-FW','GigabitEthernet 0/2',['172.20.0.1/30']],['HQ-L3SW','GigabitEthernet 0/0',['172.20.0.2/30']],['HQ-L3SW','GigabitEthernet 0/1',['172.20.10.1/24']],['ERP','GigabitEthernet 0/0',['172.20.10.10/24']],['HQ-L3SW','GigabitEthernet 0/2',['172.20.20.1/24']],['Staff-PC','GigabitEthernet 0/0',['172.20.20.10/24']]]"

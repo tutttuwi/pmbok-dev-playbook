@@ -38,6 +38,7 @@ This document describes the overall architecture and cross-cutting design of AOM
 | Screen specification | AOMS-BD-002 |
 | Interface specification | AOMS-BD-003 (IF-001 to IF-005) |
 | Data model | AOMS-BD-004 |
+| Network design | [AOMS-BD-005](03-network-design.md) |
 | Architecture decision records | [ADR-001](03-adr-001-async-erp-integration.md), ADR-002 (managed RDB), ADR-003 (cache and autoscaling) |
 
 ## 2. System Overview
@@ -121,6 +122,8 @@ flowchart TB
 | Integration | Integration and external integration tests (ERP test system, carrier sandbox) | Small | Synthetic + masked master |
 | Staging | System, performance, and security tests; release rehearsal | Production-equivalent | Masked production-like |
 | Production | Live service | Multi-zone | Real |
+
+The production network is described in the [network design](03-network-design.md).
 
 ### 3.4 NFR Realization
 

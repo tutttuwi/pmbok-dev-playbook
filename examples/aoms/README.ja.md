@@ -53,6 +53,7 @@ gantt
 | 02 要求分析・要件定義 | [非機能要件定義書（抜粋）](02-non-functional-requirements.ja.md) | [非機能要件定義書](../../phases/02-requirements/templates/non-functional-requirements.ja.md) |
 | 03 基本設計 | [基本設計書（抜粋）](03-basic-design-document.ja.md) | [基本設計書](../../phases/03-basic-design/templates/basic-design-document.ja.md) |
 | 03 基本設計 | [ADR-001 ERP との非同期連携](03-adr-001-async-erp-integration.ja.md) | [アーキテクチャ決定記録](../../phases/03-basic-design/templates/architecture-decision-record.ja.md) |
+| 03 基本設計 | [ネットワーク設計書（抜粋）](03-network-design.ja.md) | [ネットワーク設計書](../../phases/03-basic-design/templates/network-design.ja.md) |
 | 04 詳細設計 | [API 仕様書（抜粋）](04-api-specification.ja.md) | [API 仕様書](../../phases/04-detailed-design/templates/api-specification.ja.md) |
 | 06 単体テスト | [単体テスト成績書](06-unit-test-report.ja.md) | [単体テスト成績書](../../phases/06-unit-test/templates/unit-test-report.ja.md) |
 | 08 外部結合テスト | [外部結合テスト成績書](08-external-integration-test-report.ja.md) | [外部結合テスト成績書](../../phases/08-external-integration-test/templates/external-integration-test-report.ja.md) |

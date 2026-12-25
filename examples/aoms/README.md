@@ -53,6 +53,7 @@ gantt
 | 02 Requirements | [Non-functional requirements (excerpt)](02-non-functional-requirements.md) | [Non-functional requirements](../../phases/02-requirements/templates/non-functional-requirements.md) |
 | 03 Basic Design | [Basic design document (excerpt)](03-basic-design-document.md) | [Basic design document](../../phases/03-basic-design/templates/basic-design-document.md) |
 | 03 Basic Design | [ADR-001 Asynchronous ERP integration](03-adr-001-async-erp-integration.md) | [Architecture decision record](../../phases/03-basic-design/templates/architecture-decision-record.md) |
+| 03 Basic Design | [Network design (excerpt)](03-network-design.md) | [Network design](../../phases/03-basic-design/templates/network-design.md) |
 | 04 Detailed Design | [API specification (excerpt)](04-api-specification.md) | [API specification](../../phases/04-detailed-design/templates/api-specification.md) |
 | 06 Unit Test | [Unit test report](06-unit-test-report.md) | [Unit test report](../../phases/06-unit-test/templates/unit-test-report.md) |
 | 08 External Integration Test | [External integration test report](08-external-integration-test-report.md) | [External integration test report](../../phases/08-external-integration-test/templates/external-integration-test-report.md) |
