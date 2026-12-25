@@ -44,7 +44,8 @@ ALLOWED_VERBS = frozenset({"add", "rename", "delete"})
 LAYERS_COMMENT = re.compile(r"^#\s*layers:(.*)$")
 # The engine exits with code 0 even when a command fails, so its output has to be inspected.
 PROBLEM = re.compile(
-    r"\[ERROR\]|\[WARNING\] No |Input must start with|entry\(ies\) with errors|Not found:|^\s*Error:",
+    r"\[(?i:error)\]|\[WARNING\] No |\[Warning\] .*(?:not found|skipped)"
+    r"|Input must start with|entry\(ies\) with errors|Not found:|^\s*Error:",
     re.M,
 )
 

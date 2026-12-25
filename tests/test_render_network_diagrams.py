@@ -55,6 +55,10 @@ def test_parse_source_rejects_invalid_input(tmp_path: Path, text: str, message: 
         "Not found: SW1:GE 0/9",
         "Warnings: 1 entry(ies) with errors",
         "Error: device does not exist",
+        "[Error] Device 'Nope' not found",
+        "[Error] Invalid direction 'SIDEWAYS'. Valid directions: UP, DOWN, LEFT, RIGHT",
+        "[Warning] Device/Entry 'Web1' not found (skipped)",
+        "[Warning] Empty device name (skipped)",
     ],
 )
 def test_find_problem_detects_failures_reported_with_exit_code_zero(output: str) -> None:
