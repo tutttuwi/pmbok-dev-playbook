@@ -38,6 +38,7 @@
 |---|---|
 | 非機能要件（可用性、RPO/RTO、性能） | [../02-requirements/templates/non-functional-requirements.ja.md](../02-requirements/templates/non-functional-requirements.ja.md) |
 | 基本設計（アーキテクチャ、運用関連の設計） | [../03-basic-design/templates/basic-design-document.ja.md](../03-basic-design/templates/basic-design-document.ja.md) |
+| ネットワーク設計書（構成図、機器、障害分析） | [../03-basic-design/templates/network-design.ja.md](../03-basic-design/templates/network-design.ja.md) |
 | バッチジョブ設計 | [../04-detailed-design/templates/batch-job-design.ja.md](../04-detailed-design/templates/batch-job-design.ja.md) |
 | 性能テスト結果報告書（キャパシティの基準値） | [../09-performance-test/templates/performance-test-report.ja.md](../09-performance-test/templates/performance-test-report.ja.md) |
 | 運用引継書、リリースノート | フェーズ 12 |

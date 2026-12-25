@@ -26,7 +26,7 @@ The phase is complete when every function in the basic design has an implementab
 
 ## 3. Entry Criteria
 
-- Basic design documents are approved, including architecture, screen, interface, and logical data model.
+- Basic design documents are approved, including architecture, screen, interface, logical data model, and network design.
 - Architecture decisions that constrain the internal design are recorded as ADRs.
 - Development standards (language, frameworks, coding conventions) are decided or drafted.
 - The integration test strategy is known at a high level (what will be integrated, in which order).
@@ -37,6 +37,7 @@ The phase is complete when every function in the basic design has an implementab
 |---|---|
 | Basic design document, screen and interface specifications | [Phase 03](../03-basic-design/README.md) |
 | Logical data model | [Phase 03](../03-basic-design/README.md) |
+| Network design | [Phase 03](../03-basic-design/README.md) |
 | Architecture decision records | [Phase 03](../03-basic-design/README.md) |
 | Requirements traceability matrix | [Phase 02](../02-requirements/README.md) |
 | Non-functional requirements | [Phase 02](../02-requirements/README.md) |

@@ -38,6 +38,7 @@ What makes this phase different is **coordination**. The counterpart has its own
 | Input | Source |
 |---|---|
 | Interface specification, basic design document | [Phase 03](../03-basic-design/templates/interface-specification.md) |
+| Network design (communication flows for firewall requests and connectivity tests) | [Phase 03](../03-basic-design/templates/network-design.md) |
 | API specification, batch job design (file transfer) | [Phase 04](../04-detailed-design/README.md) |
 | Integration test report | [Phase 07](../07-integration-test/templates/integration-test-report.md) |
 | Stakeholder register, communication plan | [Management](../../management/README.md) |

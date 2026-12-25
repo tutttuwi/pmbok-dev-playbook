@@ -38,6 +38,7 @@ The guide combines two well-known bodies of practice:
 |---|---|
 | Non-functional requirements (availability, RPO/RTO, performance) | [../02-requirements/templates/non-functional-requirements.md](../02-requirements/templates/non-functional-requirements.md) |
 | Basic design (architecture, operations-related design) | [../03-basic-design/templates/basic-design-document.md](../03-basic-design/templates/basic-design-document.md) |
+| Network design (diagrams, devices, failure analysis) | [../03-basic-design/templates/network-design.md](../03-basic-design/templates/network-design.md) |
 | Batch job design | [../04-detailed-design/templates/batch-job-design.md](../04-detailed-design/templates/batch-job-design.md) |
 | Performance test report (capacity baseline) | [../09-performance-test/templates/performance-test-report.md](../09-performance-test/templates/performance-test-report.md) |
 | Operations handover document, release notes | Phase 12 |

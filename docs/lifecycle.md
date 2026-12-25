@@ -74,7 +74,7 @@ flowchart LR
 |---|---|---|
 | 02 Requirements | 11 System Integration Test | Functional requirements, business scenarios, use cases |
 | 02 Requirements (non-functional) | 09 Performance Test, 10 Security Test | Non-functional requirements, SLOs, security requirements |
-| 03 Basic Design | 08 External Integration Test | Interface specification, screen specification, architecture |
+| 03 Basic Design | 08 External Integration Test | Interface specification, screen specification, network design, architecture |
 | 04 Detailed Design | 07 Integration Test | Module design, API specification, sequence diagrams |
 | 05 Implementation | 06 Unit Test | Source code, detailed design of each unit |
 
