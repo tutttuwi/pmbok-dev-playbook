@@ -20,5 +20,9 @@ jobs:
         run: ./scripts/check-translations.sh
       - name: Check relative links
         run: node scripts/check-links.mjs
+      - name: Check checklist IDs and priorities
+        run: |
+          node --test tests/*.test.mjs
+          node scripts/check-checklists.mjs
       - name: Lint Markdown
         run: npx --yes markdownlint-cli2 "**/*.md"
